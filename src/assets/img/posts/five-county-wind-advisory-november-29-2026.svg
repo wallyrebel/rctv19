@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Five-county wind advisory for Sunday, November 29</title>
+  <desc id="desc">Information graphic: Union, Prentiss, Alcorn, Benton and Tippah counties; 9 a.m. to 6 p.m. Central; southwest wind gusts up to 40 mph.</desc>
+  <rect width="1200" height="675" fill="#102a43"/>
+  <rect x="58" y="54" width="1084" height="567" rx="28" fill="#f7fafc"/>
+  <rect x="58" y="54" width="1084" height="88" rx="28" fill="#f6ad55"/>
+  <text x="98" y="112" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#102a43">RCTV 19  |  WEATHER NOTICE</text>
+  <text x="98" y="224" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="#102a43">WIND ADVISORY</text>
+  <text x="98" y="297" font-family="Arial,sans-serif" font-size="37" fill="#243b53">Sunday, Nov. 29  •  9 a.m.–6 p.m. CST</text>
+  <line x1="98" y1="334" x2="1102" y2="334" stroke="#bcccdc" stroke-width="3"/>
+  <text x="98" y="397" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#102a43">Gusts up to 40 mph</text>
+  <text x="98" y="460" font-family="Arial,sans-serif" font-size="30" fill="#243b53">Union  •  Prentiss  •  Alcorn  •  Benton  •  Tippah</text>
+  <text x="98" y="542" font-family="Arial,sans-serif" font-size="23" fill="#486581">Forecast notice issued Nov. 28 by NWS Memphis</text>
+  <text x="98" y="584" font-family="Arial,sans-serif" font-size="20" fill="#486581">Information graphic — not a photograph or live weather map</text>
+</svg>
