@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Guntersville 87, Booneville 62</title>
+  <desc id="desc">Original RCTV 19 score graphic for the November 28, 2026 Lighthouse Classic boys basketball game; not a game photograph.</desc>
+  <rect width="1200" height="630" fill="#13273d"/>
+  <rect x="56" y="54" width="1088" height="522" rx="22" fill="#f7f5ed"/>
+  <rect x="56" y="54" width="1088" height="18" fill="#b53c35"/>
+  <text x="100" y="143" fill="#284357" font-family="Arial,sans-serif" font-size="32" font-weight="700">LIGHTHOUSE CLASSIC • NOV. 28</text>
+  <text x="100" y="250" fill="#13273d" font-family="Arial,sans-serif" font-size="48" font-weight="700">GUNTERSVILLE</text>
+  <text x="1050" y="250" text-anchor="end" fill="#13273d" font-family="Arial,sans-serif" font-size="74" font-weight="700">87</text>
+  <line x1="100" y1="287" x2="1100" y2="287" stroke="#b6c0c8" stroke-width="3"/>
+  <text x="100" y="380" fill="#13273d" font-family="Arial,sans-serif" font-size="48" font-weight="700">BOONEVILLE</text>
+  <text x="1050" y="380" text-anchor="end" fill="#13273d" font-family="Arial,sans-serif" font-size="74" font-weight="700">62</text>
+  <text x="100" y="480" fill="#40566a" font-family="Arial,sans-serif" font-size="30">Boys basketball • Corinth High School</text>
+  <text x="100" y="544" fill="#40566a" font-family="Arial,sans-serif" font-size="22">RCTV 19 • Score source: MaxPreps • Information graphic</text>
+</svg>
