@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Corinth railroad crossing closures</title>
+  <desc id="desc">Information graphic listing the Oakland School Road and Linden Street railroad crossing closures reported December 1, 2026.</desc>
+  <rect width="1200" height="630" fill="#102a43"/>
+  <rect x="45" y="45" width="1110" height="540" rx="28" fill="#f5f8fb"/>
+  <rect x="45" y="45" width="1110" height="26" rx="13" fill="#f2b544"/>
+  <text x="95" y="150" fill="#193b58" font-family="Arial,sans-serif" font-size="32" font-weight="700">RCTV 19 • ALCORN COUNTY NOTICE</text>
+  <text x="95" y="240" fill="#102a43" font-family="Arial,sans-serif" font-size="62" font-weight="700">Corinth crossing closures</text>
+  <text x="95" y="335" fill="#102a43" font-family="Arial,sans-serif" font-size="46" font-weight="700">Oakland School Road • Linden Street</text>
+  <rect x="95" y="385" width="1010" height="100" rx="18" fill="#dcecf5"/>
+  <text x="125" y="448" fill="#193b58" font-family="Arial,sans-serif" font-size="33">Use alternate routes; reopening time not announced</text>
+  <text x="95" y="542" fill="#44627a" font-family="Arial,sans-serif" font-size="23">Source: Corinth Police notice via Alcorn County News • Dec. 1, 2026</text>
+</svg>
