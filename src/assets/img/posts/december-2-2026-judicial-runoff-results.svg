@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">December 1 judicial runoff results</title>
+  <desc id="desc">Original RCTV 19 graphic naming Bart Adams and Mike Watts as apparent winners. Returns are unofficial pending certification.</desc>
+  <rect width="1200" height="630" fill="#142a40"/>
+  <rect x="54" y="50" width="1092" height="530" rx="24" fill="#f7f5ed"/>
+  <rect x="54" y="50" width="1092" height="16" fill="#b53c35"/>
+  <text x="100" y="128" fill="#34536a" font-family="Arial,sans-serif" font-size="31" font-weight="700">NORTH MISSISSIPPI • DECEMBER 1 RUNOFFS</text>
+  <text x="100" y="225" fill="#142a40" font-family="Arial,sans-serif" font-size="64" font-weight="700">JUDICIAL RESULTS</text>
+  <text x="100" y="316" fill="#142a40" font-family="Arial,sans-serif" font-size="48" font-weight="700">Bart Adams</text>
+  <text x="100" y="357" fill="#34536a" font-family="Arial,sans-serif" font-size="27">Third Circuit Court District, Place 2</text>
+  <text x="100" y="445" fill="#142a40" font-family="Arial,sans-serif" font-size="48" font-weight="700">Mike Watts</text>
+  <text x="100" y="486" fill="#34536a" font-family="Arial,sans-serif" font-size="27">18th Chancery Court District, Place 1</text>
+  <text x="100" y="549" fill="#b53c35" font-family="Arial,sans-serif" font-size="23" font-weight="700">UNOFFICIAL RETURNS • PENDING CERTIFICATION</text>
+</svg>
