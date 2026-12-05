@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">East Union 58, Ingomar 34</title>
+  <desc id="desc">RCTV 19 information graphic for the December 4, 2026 girls basketball final in Blue Springs.</desc>
+  <rect width="1200" height="630" fill="#17243a"/>
+  <rect x="58" y="58" width="1084" height="514" rx="26" fill="#f8f5ed"/>
+  <text x="110" y="145" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#394b61">UNION COUNTY GIRLS BASKETBALL</text>
+  <text x="110" y="268" font-family="Arial,sans-serif" font-size="68" font-weight="700" fill="#17243a">EAST UNION <tspan fill="#bc4b31">58</tspan></text>
+  <text x="110" y="370" font-family="Arial,sans-serif" font-size="68" font-weight="700" fill="#17243a">INGOMAR <tspan fill="#bc4b31">34</tspan></text>
+  <path d="M110 411H1090" stroke="#c5cbd2" stroke-width="3"/>
+  <text x="110" y="473" font-family="Arial,sans-serif" font-size="30" fill="#394b61">Friday, Dec. 4, 2026 · Blue Springs</text>
+  <text x="110" y="530" font-family="Arial,sans-serif" font-size="24" fill="#394b61">RCTV 19 information graphic · Source: Union County Sports / MaxPreps</text>
+</svg>
