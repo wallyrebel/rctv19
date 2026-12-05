@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Booneville public storm shelters</title>
+  <desc id="desc">Swift Park and Sunflower Park are public shelters during severe thunderstorm or tornado warnings only.</desc>
+  <rect width="1200" height="630" fill="#10263e"/>
+  <rect x="0" y="0" width="1200" height="15" fill="#e9ba54"/>
+  <text x="70" y="95" fill="#e9ba54" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="3">RCTV 19 • PRENTISS COUNTY</text>
+  <text x="70" y="180" fill="#fff" font-family="Arial,sans-serif" font-size="56" font-weight="700">Booneville public storm shelters</text>
+  <rect x="70" y="225" width="500" height="170" rx="18" fill="#f2f6fa"/>
+  <rect x="630" y="225" width="500" height="170" rx="18" fill="#f2f6fa"/>
+  <text x="105" y="300" fill="#10263e" font-family="Arial,sans-serif" font-size="45" font-weight="700">Swift Park</text>
+  <text x="105" y="350" fill="#34516c" font-family="Arial,sans-serif" font-size="28">Near dog park construction</text>
+  <text x="665" y="300" fill="#10263e" font-family="Arial,sans-serif" font-size="45" font-weight="700">Sunflower Park</text>
+  <text x="665" y="350" fill="#34516c" font-family="Arial,sans-serif" font-size="28">Beside the community center</text>
+  <rect x="70" y="425" width="1060" height="100" rx="14" fill="#e9ba54"/>
+  <text x="100" y="485" fill="#10263e" font-family="Arial,sans-serif" font-size="32" font-weight="700">Open only during severe thunderstorm or tornado warnings</text>
+  <text x="70" y="580" fill="#d8e5ee" font-family="Arial,sans-serif" font-size="24">City of Booneville notice • Reported by Prentiss County News • Dec. 5, 2026</text>
+</svg>
