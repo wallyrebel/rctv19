@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed I-22 contract listings in Union and Benton counties</title>
+  <desc id="desc">RCTV 19 graphic summarizing Mississippi Department of Transportation's proposed January 2027 contract schedule. It does not show active construction.</desc>
+  <rect width="1200" height="630" fill="#10283b"/>
+  <rect x="0" y="0" width="1200" height="18" fill="#e9b44c"/>
+  <text x="70" y="93" fill="#e9b44c" font-family="Arial,sans-serif" font-size="27" font-weight="bold" letter-spacing="3">RCTV 19  •  NORTH MISSISSIPPI</text>
+  <text x="70" y="180" fill="#ffffff" font-family="Arial,sans-serif" font-size="55" font-weight="bold">I-22 traffic systems</text>
+  <text x="70" y="245" fill="#ffffff" font-family="Arial,sans-serif" font-size="55" font-weight="bold">on proposed contract list</text>
+  <rect x="70" y="300" width="1060" height="175" rx="20" fill="#1d4158"/>
+  <text x="110" y="365" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="bold">Union County</text>
+  <text x="110" y="420" fill="#dbe7ef" font-family="Arial,sans-serif" font-size="29">New Albany and adjoining I-22 sections</text>
+  <text x="680" y="365" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="bold">Benton County</text>
+  <text x="680" y="420" fill="#dbe7ef" font-family="Arial,sans-serif" font-size="29">Union to Marshall county lines</text>
+  <text x="70" y="535" fill="#e9b44c" font-family="Arial,sans-serif" font-size="30" font-weight="bold">PROPOSED LETTING: JANUARY 2027</text>
+  <text x="70" y="582" fill="#dbe7ef" font-family="Arial,sans-serif" font-size="22">Source: Mississippi Department of Transportation  •  Schedule subject to change</text>
+</svg>
