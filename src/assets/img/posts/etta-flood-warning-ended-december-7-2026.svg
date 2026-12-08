@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Etta canal flood warning ended</title>
+  <desc id="desc">Information graphic: National Weather Service canceled the Etta flood warning at 7:18 p.m. Monday, December 7.</desc>
+  <rect width="1200" height="630" fill="#102b3c"/>
+  <rect x="70" y="70" width="1060" height="490" rx="22" fill="#eaf4f4"/>
+  <rect x="70" y="70" width="1060" height="18" fill="#36a4a0"/>
+  <text x="125" y="165" fill="#245d66" font-family="Arial,sans-serif" font-size="30" font-weight="bold">UNION COUNTY • DEC. 7, 2026</text>
+  <text x="125" y="265" fill="#102b3c" font-family="Arial,sans-serif" font-size="67" font-weight="bold">Etta flood warning</text>
+  <text x="125" y="350" fill="#102b3c" font-family="Arial,sans-serif" font-size="67" font-weight="bold">ended Monday night</text>
+  <text x="125" y="425" fill="#245d66" font-family="Arial,sans-serif" font-size="35">Canceled at 7:18 p.m. after canal fell below flood stage</text>
+  <text x="125" y="514" fill="#46616a" font-family="Arial,sans-serif" font-size="24">RCTV 19 information graphic • Source: Union County News / NWS Memphis</text>
+</svg>
