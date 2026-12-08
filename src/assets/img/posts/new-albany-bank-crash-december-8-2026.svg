@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Vehicle struck BNA Bank in New Albany</title>
+  <desc id="desc">RCTV 19 information graphic for the December 8 report, not a photograph of the incident.</desc>
+  <rect width="1200" height="630" fill="#101d30"/>
+  <rect x="0" y="0" width="18" height="630" fill="#d69d43"/>
+  <text x="78" y="116" fill="#d69d43" font-family="Arial,sans-serif" font-size="35" font-weight="700">RCTV 19  •  AREA NEWS</text>
+  <text x="78" y="245" fill="#ffffff" font-family="Arial,sans-serif" font-size="65" font-weight="700">Vehicle struck</text>
+  <text x="78" y="333" fill="#ffffff" font-family="Arial,sans-serif" font-size="72" font-weight="700">BNA Bank</text>
+  <line x1="78" y1="385" x2="1110" y2="385" stroke="#d69d43" stroke-width="4"/>
+  <text x="78" y="462" fill="#dce5ef" font-family="Arial,sans-serif" font-size="42">New Albany  |  Dec. 8, 2026</text>
+  <text x="78" y="565" fill="#aab9c9" font-family="Arial,sans-serif" font-size="25">INFORMATION GRAPHIC  •  NOT INCIDENT PHOTOGRAPHY</text>
+</svg>
