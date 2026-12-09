@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Wheeler and Jumpertown basketball scores for December 8, 2026">
+  <rect width="1200" height="630" fill="#102a43"/>
+  <rect x="50" y="50" width="1100" height="530" rx="24" fill="#f8fafc"/>
+  <text x="90" y="125" fill="#102a43" font-family="Arial,sans-serif" font-weight="700" font-size="35">RCTV 19 | PRENTISS COUNTY</text>
+  <text x="90" y="183" fill="#334e68" font-family="Arial,sans-serif" font-size="28">Basketball results · Dec. 8, 2026</text>
+  <line x1="90" y1="213" x2="1110" y2="213" stroke="#bcccdc" stroke-width="3"/>
+  <text x="90" y="289" fill="#102a43" font-family="Arial,sans-serif" font-weight="700" font-size="36">GIRLS</text>
+  <text x="90" y="345" fill="#102a43" font-family="Arial,sans-serif" font-size="42">Wheeler 62  ·  Jumpertown 19</text>
+  <text x="90" y="430" fill="#102a43" font-family="Arial,sans-serif" font-weight="700" font-size="36">BOYS</text>
+  <text x="90" y="486" fill="#102a43" font-family="Arial,sans-serif" font-size="42">Wheeler 73  ·  Jumpertown 39</text>
+  <text x="90" y="550" fill="#627d98" font-family="Arial,sans-serif" font-size="21">Information graphic based on posted game results · Not game photography</text>
+</svg>
