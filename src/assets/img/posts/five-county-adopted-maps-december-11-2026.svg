@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Mississippi legislative plans adopted December 11</title>
+<desc id="desc">RCTV 19 information graphic summarizing adopted House district changes for Tippah, Benton and Prentiss counties; not an official map.</desc>
+<rect width="1200" height="630" fill="#102640"/>
+<rect x="55" y="55" width="1090" height="520" rx="24" fill="#f6f4ee"/>
+<text x="95" y="118" fill="#9c342d" font-family="Arial,sans-serif" font-size="29" font-weight="700">RCTV 19 · DEC. 11, 2026</text>
+<text x="95" y="190" fill="#102640" font-family="Arial,sans-serif" font-size="52" font-weight="700">Legislative maps adopted</text>
+<text x="95" y="255" fill="#102640" font-family="Arial,sans-serif" font-size="31">Tippah stays whole in House District 4</text>
+<text x="95" y="320" fill="#102640" font-family="Arial,sans-serif" font-size="31">Benton unites in House District 13</text>
+<text x="95" y="385" fill="#102640" font-family="Arial,sans-serif" font-size="31">Wheeler precinct splits across House districts 3 and 18</text>
+<line x1="95" y1="425" x2="1105" y2="425" stroke="#9c342d" stroke-width="4"/>
+<text x="95" y="481" fill="#555" font-family="Arial,sans-serif" font-size="23">Based on reported legislative resolutions for the 2027 elections.</text>
+<text x="95" y="524" fill="#555" font-family="Arial,sans-serif" font-size="23">Information graphic · Not an official district map or event photo</text>
+</svg>
