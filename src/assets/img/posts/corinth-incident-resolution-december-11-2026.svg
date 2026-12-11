@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Corinth police incident resolved</title>
+  <desc id="desc">RCTV 19 information graphic stating one person was taken into custody and no injuries were reported after the December 10 Corinth incident. Not a scene photograph.</desc>
+  <rect width="1200" height="630" fill="#102438"/>
+  <rect x="62" y="58" width="1076" height="514" rx="22" fill="#193953" stroke="#5ea8bc" stroke-width="3"/>
+  <text x="106" y="132" fill="#8ed7d8" font-family="Arial,sans-serif" font-size="29" font-weight="bold">RCTV 19  |  NEWS UPDATE</text>
+  <text x="106" y="230" fill="#ffffff" font-family="Arial,sans-serif" font-size="68" font-weight="bold">Corinth incident resolved</text>
+  <text x="106" y="308" fill="#ffffff" font-family="Arial,sans-serif" font-size="39">One person in custody</text>
+  <text x="106" y="368" fill="#ffffff" font-family="Arial,sans-serif" font-size="39">No injuries reported</text>
+  <line x1="106" y1="416" x2="1094" y2="416" stroke="#5ea8bc" stroke-width="2"/>
+  <text x="106" y="469" fill="#c5d9e4" font-family="Arial,sans-serif" font-size="27">Dec. 10, 2026  •  Proper Street and Pinecrest area</text>
+  <text x="106" y="526" fill="#a9c4d0" font-family="Arial,sans-serif" font-size="22">Information graphic • not a photograph of the incident</text>
+</svg>
