@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">New Albany Christmas parade awards</title>
+  <desc id="desc">Information graphic naming North Mississippi Primary Health Care first place in the New Albany-Union County Christmas Parade.</desc>
+  <rect width="1200" height="630" fill="#102f32"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#f7f2e6"/>
+  <text x="90" y="130" fill="#a33b31" font-family="Arial, sans-serif" font-size="32" font-weight="700">NEW ALBANY · UNION COUNTY</text>
+  <text x="90" y="205" fill="#102f32" font-family="Arial, sans-serif" font-size="56" font-weight="700">Christmas parade awards</text>
+  <line x1="90" y1="235" x2="1110" y2="235" stroke="#cfb678" stroke-width="5"/>
+  <text x="90" y="307" fill="#a33b31" font-family="Arial, sans-serif" font-size="30" font-weight="700">FIRST PLACE</text>
+  <text x="90" y="369" fill="#102f32" font-family="Arial, sans-serif" font-size="44" font-weight="700">North Mississippi Primary</text>
+  <text x="90" y="423" fill="#102f32" font-family="Arial, sans-serif" font-size="44" font-weight="700">Health Care Inc.</text>
+  <text x="90" y="478" fill="#4c6060" font-family="Arial, sans-serif" font-size="27">“A Nutcracker Christmas” float</text>
+  <text x="90" y="550" fill="#5b6765" font-family="Arial, sans-serif" font-size="20">RCTV 19 INFORMATION GRAPHIC · NOT A PARADE PHOTO</text>
+</svg>
