@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">North Mississippi weekend rain outlook</title>
+  <desc id="desc">RCTV 19 information graphic: scattered showers and a few thunderstorms through Sunday, generally less than one inch of rain, followed by colder weather.</desc>
+  <rect width="1200" height="630" fill="#10283b"/>
+  <rect x="62" y="58" width="1076" height="514" rx="26" fill="#193a52" stroke="#5aa2c4" stroke-width="3"/>
+  <text x="104" y="129" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#9bd9ed">RCTV 19  |  WEATHER UPDATE</text>
+  <text x="104" y="226" font-family="Arial,sans-serif" font-size="64" font-weight="700" fill="white">Rain through Sunday</text>
+  <text x="104" y="304" font-family="Arial,sans-serif" font-size="36" fill="#f1f6fa">Scattered showers; a few rumbles of thunder</text>
+  <line x1="104" y1="348" x2="1090" y2="348" stroke="#5aa2c4" stroke-width="2"/>
+  <text x="104" y="415" font-family="Arial,sans-serif" font-size="34" fill="white">Generally under 1 inch of rain</text>
+  <text x="104" y="469" font-family="Arial,sans-serif" font-size="34" fill="white">Colder next week: highs in the 40s, lows in the 20s</text>
+  <text x="104" y="535" font-family="Arial,sans-serif" font-size="22" fill="#b8d8e7">Based on NWS Memphis forecast discussion, Dec. 12, 11:47 a.m. CST</text>
+</svg>
