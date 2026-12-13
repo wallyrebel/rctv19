@@ -26,6 +26,16 @@ async function setup(t) {
 const article = title => ({ title, excerpt: 'Supported source facts.', article: 'Supported source facts.' });
 const changed = (id, content) => ({ ...repeat, guid: id, link: `https://www.facebook.com/875713894854316/posts/${id}`, content });
 
+test('holds an invented weekday before writing while accepting an explicit abbreviated day', async t => {
+  const options = await setup(t);
+  const items = ['700', '701'].map(id => ({ ...changed(id, 'The team won Sat. after losing two days earlier.'), title: 'Game results' }));
+  const result = await processFeeds({ ...options, parseFeed: async () => ({ items }),
+    rewrite: async item => article(item.guid === '700' ? 'Wednesday loss' : 'Saturday win') });
+  assert.match(result.held[0].reason, /weekday absent/);
+  assert.equal(result.created.length, 1);
+  assert.deepEqual(options.processedItems, ['701']);
+});
+
 test('reviewed same-event repeat with another source GUID reconciles before rewriting', async t => {
   const options = await setup(t);
   const original = await fs.readFile(path.join(options.blogDir, records[0].publishedFile));

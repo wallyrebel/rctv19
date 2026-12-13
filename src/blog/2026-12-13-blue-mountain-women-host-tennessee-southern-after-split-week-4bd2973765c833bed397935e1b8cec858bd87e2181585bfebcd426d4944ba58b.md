@@ -11,7 +11,7 @@ featuredImage: "/assets/img/posts/blue-mountain-women-host-tennessee-southern-af
 
 Blue Mountain Christian hosts Tennessee Southern on Thursday at Tyler Gymnasium.
 
-The teams enter with contrasting records against mutual opponents. Blue Mountain beat William Carey 61-54 on Saturday after falling to Mobile 76-72 Wednesday. Tennessee Southern lost 72-67 to William Carey on Thursday, then defeated Mobile 85-63 on Saturday at home in Pulaski.
+The teams enter with contrasting records against mutual opponents. Blue Mountain beat William Carey 61-54 on Saturday after falling to Mobile 76-72 on Thursday, Dec. 10. Tennessee Southern lost 72-67 to William Carey on Thursday, then defeated Mobile 85-63 on Saturday at home in Pulaski.
 
 Blue Mountain rallied in the third quarter against William Carey, outscoring the Crusaders 18-6 to take a 50-42 lead after trailing 36-32 at halftime. Lena Taylor scored 14 points and Keyauna Foote had nine rebounds in the victory.
 

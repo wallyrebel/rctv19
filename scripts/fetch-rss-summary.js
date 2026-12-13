@@ -121,7 +121,7 @@ Original Content: ${item['content:encoded'] || item.content || item.description 
     messages: [
       {
         "role": "user",
-        "content": contentToRewrite
+        "content": "Preserve the source’s day or relative interval for each event. Do not convert an interval into an inferred weekday.\n" + contentToRewrite
       }
     ]
   });
@@ -136,6 +136,14 @@ Original Content: ${item['content:encoded'] || item.content || item.description 
     console.error('Failed to parse Claude output as JSON. Raw output:', msg.content[0].text);
     throw new Error('Claude response was not valid JSON');
   }
+}
+
+function weekdays(text) {
+  const visible = text.replace(/<[^>]+>|https?:\/\/[^\s)]+/gi, ' ');
+  return new Set(Array.from(
+    visible.matchAll(/\b(mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b/gi),
+    match => match[0].slice(0, 3).toLowerCase()
+  ));
 }
 
 async function processFeeds({ parseFeed = url => parser.parseURL(url), rewrite = rewriteArticle,
@@ -200,6 +208,11 @@ async function processFeeds({ parseFeed = url => parser.parseURL(url), rewrite =
 
           if (![rewritten.title, rewritten.excerpt, rewritten.article].every(value => typeof value === 'string' && value.trim())) {
             throw new Error('Generated article is missing a title, excerpt, or body');
+          }
+          const sourceDays = weekdays([source.title, source['content:encoded'] || source.content || source.description].join(' '));
+          const copyDays = weekdays([rewritten.title, rewritten.excerpt, rewritten.article].join(' '));
+          if ([...copyDays].some(day => !sourceDays.has(day))) {
+            throw new Error('Generated copy added a weekday absent from the source');
           }
           if (!item.link) throw new Error('Source article URL is required');
           const title = pageTitle({ title: rewritten.title }, shortName);
