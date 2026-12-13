@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Kossuth dance state championship</title>
+  <desc id="desc">Text graphic stating Kossuth High School won the 2026 MHSAA Varsity Game Day 3A-4A dance championship.</desc>
+  <rect width="1200" height="630" fill="#15293f"/>
+  <rect x="55" y="55" width="1090" height="520" rx="24" fill="#203b5a" stroke="#e9c46a" stroke-width="6"/>
+  <text x="100" y="145" fill="#e9c46a" font-family="Arial,sans-serif" font-size="31" font-weight="700">RCTV 19 • VERIFIED RESULT</text>
+  <text x="100" y="260" fill="#ffffff" font-family="Arial,sans-serif" font-size="69" font-weight="700">KOSSUTH HIGH SCHOOL</text>
+  <text x="100" y="355" fill="#ffffff" font-family="Arial,sans-serif" font-size="61" font-weight="700">STATE DANCE CHAMPION</text>
+  <text x="100" y="430" fill="#e9c46a" font-family="Arial,sans-serif" font-size="37">2026 MHSAA • Varsity Game Day 3A–4A</text>
+  <text x="100" y="520" fill="#d3e1ef" font-family="Arial,sans-serif" font-size="25">Information graphic • Source: MHSAA championship results</text>
+</svg>
