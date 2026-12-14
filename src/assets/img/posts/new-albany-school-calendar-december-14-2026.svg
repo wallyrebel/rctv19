@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">New Albany school calendar for 2027–28</title>
+  <desc id="description">First day for students is August 3, 2027. Graduation is May 19, 2028. RCTV 19 graphic based on the New Albany School District calendar.</desc>
+  <rect width="1200" height="675" fill="#f5eee3"/>
+  <path d="M0 0h1200v241H0z" fill="#182b38"/>
+  <path d="M72 72h68v6H72z" fill="#eea96a"/>
+  <g font-family="Arial, sans-serif">
+    <text x="72" y="133" fill="#f5eee3" font-size="32" font-weight="700" letter-spacing="3">NEW ALBANY SCHOOL DISTRICT</text>
+    <text x="72" y="199" fill="#ffffff" font-size="62" font-weight="700">2027–28 school calendar</text>
+    <rect x="72" y="292" width="508" height="240" rx="20" fill="#ffffff"/>
+    <rect x="620" y="292" width="508" height="240" rx="20" fill="#ffffff"/>
+    <g fill="#785039" font-size="23" font-weight="700" letter-spacing="1.5">
+      <text x="108" y="356">FIRST DAY FOR STUDENTS</text>
+      <text x="656" y="356">GRADUATION</text>
+    </g>
+    <g fill="#182b38" font-size="63" font-weight="700">
+      <text x="108" y="445">Aug. 3</text>
+      <text x="656" y="445">May 19</text>
+    </g>
+    <g fill="#435763" font-size="27">
+      <text x="108" y="490">Tuesday · 2027</text>
+      <text x="656" y="490">Friday · 2028</text>
+    </g>
+    <text x="72" y="614" fill="#435763" font-size="22">RCTV 19 graphic · Source: New Albany School District calendar</text>
+  </g>
+</svg>
