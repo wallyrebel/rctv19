@@ -121,7 +121,7 @@ Original Content: ${item['content:encoded'] || item.content || item.description 
     messages: [
       {
         "role": "user",
-        "content": "Preserve the source’s day or relative interval for each event. Do not convert an interval into an inferred weekday.\n" + contentToRewrite
+        "content": "Preserve the source’s day or relative interval for each event. Do not convert an interval into an inferred weekday. Check that the excerpt and body give the source’s time for each team or event.\n" + contentToRewrite
       }
     ]
   });

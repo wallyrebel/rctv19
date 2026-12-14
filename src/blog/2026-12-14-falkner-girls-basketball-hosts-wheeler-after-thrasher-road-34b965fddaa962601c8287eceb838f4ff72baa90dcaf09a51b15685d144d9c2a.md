@@ -1,7 +1,7 @@
 ---
 title: "Falkner girls basketball hosts Wheeler after Thrasher road trip"
 date: 2026-12-14
-excerpt: "Falkner's girls team visits Thrasher on Tuesday, Dec. 15, then hosts Wheeler on Thursday, Dec. 17, with both games at 6 p.m. The boys play the same opponents at the same times, with boys games scheduled for 7:30 p.m."
+excerpt: "Falkner visits Thrasher on Dec. 15 and hosts Wheeler on Dec. 17. The girls play at 6 p.m. and the boys at 7:30 p.m. on both nights."
 permalink: "/blog/falkner-girls-basketball-hosts-wheeler-after-thrasher-road/index.html"
 sourceUrl: "https://tippahsports.com/tippah-county-sports/falkner-girls-face-thrasher-wheeler-in-district-games/"
 sourceName: "Tippah County Sports"
