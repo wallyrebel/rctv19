@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title description">
+  <title id="title">Enchanted Forest at Trailhead Yard</title>
+  <desc id="description">A graphic for the Dec. 16 evening event in Corinth with Santa photos, crafts and inflatables.</desc>
+  <rect width="1200" height="630" fill="#102c2a"/>
+  <rect width="1200" height="12" fill="#f1cb82"/>
+  <path d="M914 520 1057 359H1012L1091 268H1057L1118 191 1179 268H1145L1200 331V630H808Z" fill="#19433c"/>
+  <path d="M969 499 1043 412H1011L1068 344 1125 412H1093L1167 499Z" fill="none" stroke="#78a795" stroke-width="4"/>
+  <g fill="#f1cb82">
+    <circle cx="1050" cy="430" r="6"/>
+    <circle cx="1084" cy="444" r="6"/>
+    <circle cx="1025" cy="473" r="6"/>
+    <circle cx="1102" cy="482" r="6"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="76" y="100" font-size="27" font-weight="700" letter-spacing="2" fill="#f1cb82">CORINTH, MISSISSIPPI</text>
+    <text x="76" y="215" font-size="88" font-weight="700" fill="#fff9ed">Enchanted Forest</text>
+    <text x="76" y="292" font-size="39" fill="#fff9ed">Wednesday evening · Dec. 16</text>
+    <text x="76" y="355" font-size="39" font-weight="700" fill="#f1cb82">Trailhead Yard</text>
+    <path d="M76 407H820" stroke="#78a795" stroke-width="2"/>
+    <text x="76" y="471" font-size="35" fill="#fff9ed">Santa photos · Crafts · Inflatables</text>
+    <text x="76" y="563" font-size="25" fill="#c6dace">RCTV 19 graphic · Event details from Visit Corinth</text>
+  </g>
+</svg>
