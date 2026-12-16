@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title description">
+  <title id="title">December blood drives in Corinth and Ripley</title>
+  <desc id="description">Schedule graphic for two Vitalant blood drives. Kossuth clinic in Corinth, Dec. 29, 10:30 a.m. to 1:30 p.m. Tippah County Hospital in Ripley, Dec. 30, 2 to 5 p.m.</desc>
+  <rect width="1200" height="630" fill="#261719"/>
+  <path d="M0 0H1200V12H0Z" fill="#e97579"/>
+  <path d="M1066 66c-10 16-36 45-36 66a36 36 0 0 0 72 0c0-21-26-50-36-66Z" fill="#e97579"/>
+  <g font-family="Arial, sans-serif">
+    <text x="70" y="83" fill="#ffabac" font-size="23" font-weight="700" letter-spacing="3">NORTH MISSISSIPPI · DECEMBER 2026</text>
+    <text x="68" y="158" fill="#fff8f6" font-size="64" font-weight="700">December blood drives</text>
+    <text x="72" y="208" fill="#f4d5d3" font-size="28">Two dates on Vitalant’s local schedule</text>
+    <rect x="70" y="257" width="512" height="239" rx="18" fill="#412529"/>
+    <rect x="618" y="257" width="512" height="239" rx="18" fill="#412529"/>
+    <g fill="#ffabac" font-size="24" font-weight="700" letter-spacing="2">
+      <text x="102" y="312">TUE · DEC. 29</text>
+      <text x="650" y="312">WED · DEC. 30</text>
+    </g>
+    <g fill="#fff8f6" font-size="47" font-weight="700">
+      <text x="100" y="376">Corinth</text>
+      <text x="648" y="376">Ripley</text>
+    </g>
+    <g fill="#f4d5d3" font-size="26">
+      <text x="102" y="421">Faith Family Clinic of Kossuth</text>
+      <text x="102" y="459">10:30 a.m. to 1:30 p.m.</text>
+      <text x="650" y="421">Tippah County Hospital</text>
+      <text x="650" y="459">2 to 5 p.m.</text>
+    </g>
+    <text x="72" y="563" fill="#f4d5d3" font-size="21">RCTV 19 graphic · Vitalant listings via Alcorn County News</text>
+  </g>
+</svg>
