@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Hickory Flat and Blue Mountain basketball finals</title>
+  <desc id="desc">On Dec. 15, Hickory Flat won the girls game 68 to 38 and Blue Mountain won the boys game 50 to 43.</desc>
+  <rect width="1200" height="675" fill="#131e30"/>
+  <path d="M0 0h1200v12H0z" fill="#ffbb6c"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="60" y="82" fill="#ffbb6c" font-size="25" font-weight="700" letter-spacing="2">VARSITY BASKETBALL · DEC. 15, 2026</text>
+    <text x="60" y="160" fill="#fff8ed" font-size="57" font-weight="700">Hickory Flat at Blue Mountain</text>
+    <rect x="60" y="219" width="525" height="330" rx="14" fill="#22334b"/>
+    <rect x="615" y="219" width="525" height="330" rx="14" fill="#22334b"/>
+    <g fill="#ffbb6c" font-size="24" font-weight="700" letter-spacing="2">
+      <text x="92" y="275">GIRLS FINAL</text>
+      <text x="647" y="275">BOYS FINAL</text>
+    </g>
+    <path d="M92 417h461m94 0h461" fill="none" stroke="#586b82" stroke-width="2"/>
+    <g fill="#fff8ed" font-size="34" font-weight="700">
+      <text x="92" y="377">Hickory Flat</text>
+      <text x="92" y="491">Blue Mountain</text>
+      <text x="647" y="377">Blue Mountain</text>
+      <text x="647" y="491">Hickory Flat</text>
+    </g>
+    <g fill="#fff8ed" font-size="64" font-weight="700" text-anchor="end">
+      <text x="553" y="387">68</text>
+      <text x="553" y="501">38</text>
+      <text x="1108" y="387">50</text>
+      <text x="1108" y="501">43</text>
+    </g>
+    <text x="60" y="617" fill="#c5d2e4" font-size="23">RCTV 19 · Scores from MaxPreps</text>
+  </g>
+</svg>
