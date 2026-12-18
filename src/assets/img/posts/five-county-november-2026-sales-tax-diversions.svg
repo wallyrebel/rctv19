@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">November sales tax shares in five north Mississippi towns</title>
+  <desc id="desc">Compared with November 2025, Corinth rose 7.7%, Booneville and Ashland rose 9.1% each, Ripley fell 2.1%, and New Albany fell 10.1%.</desc>
+  <rect width="1200" height="675" fill="#10223a"/>
+  <text x="72" y="82" fill="#fff" font-family="Arial, sans-serif" font-size="48" font-weight="700">November sales tax shares</text>
+  <text x="72" y="126" fill="#c8d7e4" font-family="Arial, sans-serif" font-size="28">Five north Mississippi towns compared with November 2025</text>
+
+  <g stroke="#355168" stroke-width="2">
+    <path d="M410 208v324M1010 208v324" stroke-dasharray="5 7"/>
+    <path d="M710 208v324"/>
+  </g>
+  <g fill="#c8d7e4" text-anchor="middle" font-family="Arial, sans-serif" font-size="22">
+    <text x="410" y="191">−10%</text>
+    <text x="710" y="191">0%</text>
+    <text x="1010" y="191">+10%</text>
+  </g>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="30" font-weight="700">
+    <text x="72" y="252">Corinth</text>
+    <text x="72" y="317">Booneville</text>
+    <text x="72" y="382">Ashland</text>
+    <text x="72" y="447">Ripley</text>
+    <text x="72" y="512">New Albany</text>
+  </g>
+  <g fill="#67d7c5">
+    <rect x="710" y="226" width="231" height="33" rx="4"/>
+    <rect x="710" y="291" width="273" height="33" rx="4"/>
+    <rect x="710" y="356" width="273" height="33" rx="4"/>
+  </g>
+  <g fill="#ffbe87">
+    <rect x="647" y="421" width="63" height="33" rx="4"/>
+    <rect x="407" y="486" width="303" height="33" rx="4"/>
+  </g>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="29" font-weight="700">
+    <text x="958" y="252">+7.7%</text>
+    <text x="1000" y="317">+9.1%</text>
+    <text x="1000" y="382">+9.1%</text>
+    <text x="630" y="447" text-anchor="end">−2.1%</text>
+    <text x="390" y="512" text-anchor="end">−10.1%</text>
+  </g>
+
+  <path d="M72 569h1056" stroke="#355168" stroke-width="2"/>
+  <text x="72" y="618" fill="#c8d7e4" font-family="Arial, sans-serif" font-size="23">Source: Mississippi Department of Revenue, November 2026 report</text>
+  <text x="1128" y="618" fill="#fff" text-anchor="end" font-family="Arial, sans-serif" font-size="25" font-weight="700">RCTV 19</text>
+</svg>
