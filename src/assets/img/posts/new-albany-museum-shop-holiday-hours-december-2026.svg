@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Holiday hours at the Union County Heritage Museum gift shop</title>
+  <desc id="description">Saturday, December 19, 10 a.m. to 3 p.m. Tuesday, December 22, 9 a.m. to 4 p.m. Wednesday, December 23, 9 a.m. to 3 p.m.</desc>
+  <rect width="1200" height="630" fill="#16382f"/>
+  <g font-family="Arial, sans-serif">
+    <text x="68" y="72" fill="#c8ddbc" font-size="26" font-weight="700">UNION COUNTY HERITAGE MUSEUM</text>
+    <text x="64" y="153" fill="#fffaf0" font-size="68" font-weight="700">Gift shop holiday hours</text>
+    <text x="68" y="204" fill="#e0ead8" font-size="30">114 Cleveland St. · New Albany</text>
+    <rect x="66" y="241" width="1068" height="300" rx="18" fill="#fffaf0"/>
+    <path d="M103 341h994m-994 100h994" fill="none" stroke="#c8d2be" stroke-width="2"/>
+    <g fill="#19362c" font-size="38" font-weight="700">
+      <text x="103" y="305">Saturday, Dec. 19</text>
+      <text x="103" y="405">Tuesday, Dec. 22</text>
+      <text x="103" y="505">Wednesday, Dec. 23</text>
+    </g>
+    <g fill="#295748" font-size="38" text-anchor="end">
+      <text x="1097" y="305">10 a.m. to 3 p.m.</text>
+      <text x="1097" y="405">9 a.m. to 4 p.m.</text>
+      <text x="1097" y="505">9 a.m. to 3 p.m.</text>
+    </g>
+    <text x="68" y="592" fill="#e0ead8" font-size="25">RCTV 19 graphic · Museum announcement via Union County News</text>
+  </g>
+</svg>
