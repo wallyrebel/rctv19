@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title description">
+ <title id="title">Back to school in Union and Prentiss counties</title>
+ <desc id="description">Jan. 4 is a staff workday and Jan. 5 is the first day back for students in New Albany, Union County, Booneville and Prentiss County.</desc>
+ <rect width="1200" height="630" fill="#153d39"/>
+ <rect x="42" y="42" width="1116" height="546" rx="16" fill="#fffaf0"/>
+ <g font-family="Arial, sans-serif" fill="#153d39">
+  <text x="90" y="108" font-size="25" font-weight="700" letter-spacing="2">RCTV 19   /   UNION AND PRENTISS COUNTIES</text>
+  <text x="86" y="195" font-size="68" font-weight="700">Back to school in January</text>
+  <text x="90" y="254" font-size="32">New Albany, Union County, Booneville and Prentiss County</text>
+  <path d="M90 298h1015 M90 402h1015 M90 506h1015" stroke="#b6c5b9" stroke-width="3"/>
+  <g font-size="39" font-weight="700">
+   <text x="90" y="366">Monday, Jan. 4</text><text x="565" y="366">Staff training</text>
+   <text x="90" y="470" fill="#923a29">Tuesday, Jan. 5</text><text x="565" y="470" fill="#923a29">Students return</text>
+  </g>
+  <text x="90" y="554" font-size="25">Source   /   2026–27 district calendars</text>
+ </g>
+</svg>
