@@ -228,5 +228,17 @@
     "importedAt": "2026-10-30T00:04:16.020Z",
     "sourceTextSha256": "0f7667a2c76a63a85f6290990e0d1d2476739f74c2975e0eb2fdf01266a93d7b",
     "updatedAt": "2026-10-30T23:56:33.033Z"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/WadeAllen-Givens": {
+    "name": "Wade Allen Givens",
+    "file": "src/obituaries/wade-allen-givens-3f98b8ccfa.md",
+    "importedAt": "2026-12-23T13:05:48.351Z",
+    "sourceTextSha256": "d35da802e65285840f93fd74fe1d0919ad9395a78a1f28ea224959188a02fde3"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/RichardEdward-Swinford": {
+    "name": "Richard Edward Swinford",
+    "file": "src/obituaries/richard-edward-swinford-0034d75c93.md",
+    "importedAt": "2026-12-23T13:05:48.351Z",
+    "sourceTextSha256": "52b6a04e648a6fcb42939a67df8a1691bd6120b38a124b64c8c65694914c2533"
   }
 }
