@@ -225,11 +225,18 @@ function paint(){
   const normal=regions[focused?'mississippi':region];
   const bbox=boxed||normal.bbox;
   const label=boxed?(snap.label||'Selected area'):normal.name;
+  const mapLabel=label.length<=65?label:'NWS alert area';
   const main=focus||ms.find(a=>a.warning);
   document.body.classList.toggle('focused',focused);
   document.body.classList.toggle('regular',mode==='regular');
   $('priority').hidden=!main;
-  $('priority').textContent=main?(fresh?'':'Last received · ')+main.event:'';
+  // A held county may be hundreds of miles from the top statewide warning.
+  // Identify the affected area or explicitly direct viewers to the MS ticker.
+  const location=main?.area||'';
+  const singleArea=location && !location.includes(';') && location.length<=22;
+  const context=singleArea?' · '+location:focus?'':' · See MS ticker';
+  $('priority').textContent=main?(fresh?'':'Last received · ')+main.event+context:'';
+  $('priority').style.fontSize=$('priority').textContent.length>40?'23px':'';
   $('priority').style.setProperty('--alert',main?alertColor(main):'#73d7ff');
   $('view-name').textContent=focused?(focus.warning?'Warning focus':'Alert focus'):held?'Radar hold':view==='fixed'?'Mississippi radar':'Mississippi';
   $('coverage-tag').textContent='Ripley · Mississippi';
@@ -245,7 +252,7 @@ function paint(){
     state:Date.now()-Date.parse(product.times.at(-1))>900000?'delayed':'current',
     data:{frames:product.times,issuedAt:product.times.at(-1),legendUrl:product.legendUrl}
   }:source('radar');
-  radar.update({bbox,label,alerts:ms,focus,fresh,radar:feed,product});
+  radar.update({bbox,label:mapLabel,alerts:ms,focus,fresh,radar:feed,product});
 }
 function sync(force=false){
   const m=modeAt(config);
