@@ -1,6 +1,6 @@
 const version = new URL(import.meta.url).search;
 const [{panelFor,cameraFor,cameraHtml,initCameras,syncCameraPlayers}, {WEATHER_CONFIG},
-  {RADAR_URL,modeAt,isActiveAlert,alertEnd}, {regions,makeRadar,alertColor}] = await Promise.all([
+  {RADAR_URL,modeAt,isActiveAlert,alertEnd,SOURCES,assembleWeather,collectWeather}, {regions,makeRadar,alertColor}] = await Promise.all([
   import('./cameras.mjs'+version), import('./config.mjs'+version),
   import('./model.mjs'+version), import('./rctv-radar.mjs'+version)
 ]);
@@ -266,7 +266,26 @@ function sync(force=false){
     paint();
   }
 }
+// If the station endpoint itself fails, collect the same official data from
+// the browser. Respect each provider's normal refresh interval. Keep the
+// original observation time on every failed source and retry our server first.
+let refreshing=false;
+async function directWeather(){
+  const now=new Date();
+  const direct=(url,opts)=>fetch(url,{credentials:'omit',signal:AbortSignal.timeout(8000),
+    headers:{Accept:opts.headers.Accept}});
+  const snapshots=await Promise.all(SOURCES.filter(s=>['alerts','radar','forecast'].includes(s.kind)).map(async s=>{
+    const previous=data?.sources?.[s.id];
+    if(previous?.data && !previous.error && +now-Date.parse(previous.lastSuccess)<s.minutes*60000)return previous;
+    if(previous?.directAttempt && +now-previous.directAttempt<60000)return previous;
+    const fresh=await collectWeather(s,previous,now,direct,config);
+    return {...fresh,directAttempt:+now};
+  }));
+  return assembleWeather(snapshots,now,config);
+}
 async function refresh(){
+  if(refreshing)return;
+  refreshing=true;
   try {
     const response=await fetch(local?'/api/weather':config.apiUrl,{cache:'no-store',signal:AbortSignal.timeout(18000)});
     if(!response.ok)throw Error('Weather API unavailable');
@@ -275,8 +294,10 @@ async function refresh(){
     data=next; config=next.config; networkFailed=false;
     renderSponsors();
   } catch {
-    networkFailed=true;
+    try{data=await directWeather();networkFailed=false;}
+    catch{networkFailed=true;}
   } finally {
+    refreshing=false;
     sync(true);
   }
 }

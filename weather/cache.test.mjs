@@ -33,3 +33,49 @@ test('warm burst cache still removes ended warnings, respects origin, source dea
   await get(17000,'https://other.example');
   assert.equal(reads,4*batch);
 });
+
+test('a malformed alert cache entry cannot take down the radar and forecasts',async()=>{
+ const now=new Date('2026-12-23T21:00:00Z'), time=now.toISOString();
+ const cache={async match(key){
+   const id=new URL(key.url).pathname.split('/').pop();
+   const data=id==='alerts'?{alerts:[null]}:{issuedAt:time};
+   return Response.json({id,data,lastSuccess:time,lastAttempt:time});
+ },async put(){throw Error('read only');}};
+ const result=await weatherFromCache(cache,'https://damaged.example',now,async()=>Response.json({features:[]}),{modeOverride:'regular'});
+ assert.equal(result.sources.alerts.state,'current');
+ assert.equal(result.sources.radar.state,'current');
+ assert.deepEqual(result.sources.alerts.data.alerts,[]);
+});
+
+test('no edge cache and a failed forecast leave current NWS alerts available',async()=>{
+ const result=await weatherFromCache(null,'https://no-cache.example',new Date(),async url=>{
+   if(url.includes('/alerts/'))return Response.json({features:[]});
+   throw Error('missing upstream');
+ },{modeOverride:'regular'});
+ assert.equal(result.sources.alerts.state,'current');
+ assert.equal(result.sources.ripley.state,'unavailable');
+ assert.equal(result.sources.radar.state,'unavailable');
+});
+
+test('a failed station response triggers direct recovery and keeps independent timestamps',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {SOURCES,assembleWeather,collectWeather}=await import('./model.mjs');
+ const client=readFileSync('src/assets/weather/client.mjs','utf8');
+ const block=client.slice(client.indexOf('let refreshing=false;'),client.indexOf('function tick(){'));
+ const {runInNewContext}=await import('node:vm');
+ let syncs=0,official=0,station=0;
+ const context={SOURCES,assembleWeather,collectWeather,AbortSignal,local:false,config:{modeOverride:'regular',apiUrl:'/api/weather'},data:null,
+   sync(){syncs++;},renderSponsors(){},networkFailed:false,fetch:async url=>{
+    if(url==='/api/weather'){station++;return new Response('',{status:503});}
+    if(url.includes('/alerts/')){official++;return Response.json({features:[]});}
+    throw Error('No other feeds');
+   }};
+ const refresh=runInNewContext(block+';refresh',context);
+ await refresh();await refresh();
+ assert.equal(context.data.sources.alerts.state,'current');
+ assert.equal(context.data.sources.radar.state,'unavailable');
+ assert.equal(context.data.sources.ripley.state,'unavailable');
+ assert.equal(official,1);
+ assert.equal(station,2);
+ assert.equal(syncs,2);
+});
