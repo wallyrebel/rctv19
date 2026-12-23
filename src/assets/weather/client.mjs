@@ -95,6 +95,25 @@ function forecastHtml(id,compact=false){const s=source(id),f=s.data,periods=f?.p
 }
 function newsPanel(){const s=source('news'),stories=s.data?.stories||[];return stories.length?stories.slice(0,broadcast?1:3).map(p=>`<article class="story-card"><small>${esc(p.source)} · ${central(p.publishedAt,true)}</small><h3><a href="${safeLink(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p></article>`).join('')+(s.state!=='current'?'<p class="source-note">NEWS REFRESH DELAYED</p>':''):'<div class="unknown-card"><h3>News updates unavailable</h3><p>Verified publisher updates will appear here when available.</p></div>';}
 
+// Keep useful content on air while MDOT connects or recovers. Only switch
+// the title, attribution and image together once the player is progressing.
+function cameraStandby(){
+  const fallback=$('complementary-panel').querySelector('.camera-fallback');
+  if(!fallback)return;
+  const camera=$('complementary-panel').querySelector('.camera-player');
+  if(!camera)return;
+  const video=camera.querySelector('video');
+  const ready=!!video && !video.paused && video.readyState>=3 && video.currentTime>0 &&
+    camera.dataset.playback==='playing';
+  camera.hidden=!ready;
+  fallback.hidden=ready;
+  $('panel-title').textContent=ready?'Coastal cameras':'Local forecast';
+  $('panel-kicker').textContent=ready?'Mississippi DOT':'National Weather Service';
+  if(ready){
+    $('alerts-status').textContent='MDOT';
+    $('alerts-status').className='source-status';
+  }else status('alerts-status',source(fallback.dataset.city));
+}
 function renderComplement(ms,focus,held){
   const s=source('alerts'), fresh=s.state==='current';
   const warnings=ms.filter(a=>a.warning);
@@ -106,6 +125,10 @@ function renderComplement(ms,focus,held){
   if(panel==='cameras'){
     title='Coastal cameras'; kicker='Mississippi DOT';
     html=cameraHtml(cameraFor(panelIndex,query.get('camera')),broadcast);
+    if(broadcast&&!cameraOverride){
+      const id=cities[Math.floor(panelIndex/3)%cities.length];
+      html+='<div class="camera-fallback" data-city="'+id+'">'+forecastHtml(id,true)+'</div>';
+    }
   }else if(panel==='forecast'){
     const id=cities[Math.floor(panelIndex/3)%cities.length];
     title='Local forecast'; kicker='National Weather Service';
@@ -134,6 +157,7 @@ function renderComplement(ms,focus,held){
     setHtml(slot,html);
     syncCameraPlayers();
   }
+  cameraStandby();
   $('rotation-progress').hidden=!!focus||held||view!=='rotating'||cameraOverride;
 }
 function renderStats(){
@@ -254,6 +278,7 @@ function tick(){
   $('clock').textContent=clockFormat.format(now);
   $('clock-date').textContent=dateFormat.format(now);
   sync();
+  cameraStandby();
 }
 radar=makeRadar({server:RADAR_URL,central,studio:studioApi,broadcast});
 studio=studioApi.mount({
