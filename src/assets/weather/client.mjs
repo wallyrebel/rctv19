@@ -1,87 +1,279 @@
-const {panelFor,cameraFor,cameraHtml,initCameras,syncCameraPlayers}=await import('./cameras.mjs'+new URL(import.meta.url).search);
-import {WEATHER_CONFIG} from './config.mjs';
-import {REGIONS,RADAR_URL,modeAt,expiresAt} from './model.mjs';
+const version = new URL(import.meta.url).search;
+const [{panelFor,cameraFor,cameraHtml,initCameras,syncCameraPlayers}, {WEATHER_CONFIG},
+  {RADAR_URL,modeAt,isActiveAlert,alertEnd}, {regions,makeRadar,alertColor}] = await Promise.all([
+  import('./cameras.mjs'+version), import('./config.mjs'+version),
+  import('./model.mjs'+version), import('./rctv-radar.mjs'+version)
+]);
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const central=(stamp,full=false)=>stamp&&Number.isFinite(Date.parse(stamp))?new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:full?'short':undefined,day:full?'numeric':undefined,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(stamp)):'Time unavailable';
 const safeLink=u=>{try{const url=new URL(u);return url.protocol==='https:'?esc(url.href):'#';}catch{return '#';}};
 const local=['localhost','127.0.0.1'].includes(location.hostname),query=new URLSearchParams(location.search);
 const requested=query.get('view'),view=['fixed','rotating'].includes(requested)?requested:document.body.dataset.view;
 const broadcast=view!=='public';document.body.classList.toggle('broadcast',broadcast);
-if(broadcast){document.documentElement.style.overflow='hidden';const scale=()=>{$('weather-app').style.transform=`scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;};addEventListener('resize',scale);scale();}
+
+if (broadcast) {
+  const scale=()=>{
+    const ratio=Math.min(innerWidth/1920,innerHeight/1080);
+    $('weather-app').style.transform='translate(-50%,-50%) scale('+ratio+')';
+  };
+  addEventListener('resize',scale);
+  scale();
+}
 const stormStatsTemplate=$('storm-stats').innerHTML;
-const setHtml=(element,html)=>{if(element.dataset.lastHtml!==html){element.innerHTML=html;element.dataset.lastHtml=html;}};
-let data=null,config=WEATHER_CONFIG,mode='storm',panelIndex=0,alertIndex=0,networkFailed=false,region='coast',playing=true,loop=[],frameIndex=0,radarKey='',loadingRadar=false,radarImageError=false,basemapError=false;
-const states=['current','delayed','unavailable'];
-function status(id,source){const element=$(id);if(!element)return;const state=states.includes(source?.state)?source.state:'unavailable';element.textContent=state==='current'?'Updated':state==='delayed'?'Delayed':'Unavailable';element.className='source-status '+state;}
-function source(id){const s=data?.sources?.[id];return networkFailed?s?{...s,state:s.lastSuccess?'delayed':'unavailable'}:{state:'unavailable'}:s||{state:'unavailable'};}
-function activeAlerts(){return (source('alerts').data?.alerts||[]).filter(a=>Date.parse(a.expires)>Date.now()&&Date.parse(a.effective||a.sent)<=Date.now());}
-function alertHtml(a,compact=false){return `<article class="alert-card ${a.warning?'warning':''}"><p class="alert-event">${esc(a.event)}</p><small>${esc(a.area)} · Until ${central(a.expires,true)}</small>${compact?'':`<p>${esc(a.headline||a.description)}</p>`}${compact?`<p>${esc(a.headline||a.description)}</p>`:`<details><summary>Official details & instructions</summary><p>${esc(a.description)}</p><p>${esc(a.instruction)}</p></details>`}<a href="${safeLink(a.url)}" target="_blank" rel="noopener">Official NWS alert</a></article>`;}
-function alertPanel(){const s=source('alerts'),alerts=activeAlerts();
- if(alerts.length){const a=alerts[alertIndex%alerts.length];return alertHtml(a,true)+`<p class="source-note">${alertIndex%alerts.length+1} of ${alerts.length} active Gulf Coast alerts · Mississippi first<br>NWS issued ${central(a.sent,true)}${s.state==='current'?'':' · ALERT REFRESH DELAYED'}</p>`;}
- if(s.state!=='current')return '<div class="unknown-card"><h3>Alert feed unavailable</h3><p>Current alerts cannot be confirmed. Check the National Weather Service and local emergency officials.</p></div>';
- return '<div class="clear-card"><h3>No active alerts reported</h3><p>NWS currently reports no active alerts for Mississippi, Louisiana, Alabama or Florida.</p></div><p class="source-note">A successful empty feed does not mean all weather hazards are absent.</p>';
+const cities=['ripley','tupelo','jackson','biloxi'];
+const citiesByName={ripley:'Ripley',tupelo:'Tupelo',jackson:'Jackson',biloxi:'Biloxi'};
+const setHtml=(node,html)=>{if(node.dataset.lastHtml!==html){node.innerHTML=html;node.dataset.lastHtml=html;}};
+let data=null, config=WEATHER_CONFIG, mode=modeAt(config), panelIndex=0, alertIndex=0, networkFailed=false;
+let region=Object.hasOwn(regions,query.get('region'))?query.get('region'):mode==='storm'?'coast':'mississippi';
+let studio, radar, product=null, previousFocus='', lastSync='';
+const studioApi=window.WXStudio;
+const clockFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'short',day:'numeric'});
+function source(id){
+  const s=data?.sources?.[id];
+  if(!s) return {state:'unavailable'};
+  if(networkFailed||(id==='alerts'&&(!s.lastSuccess||Date.now()-Date.parse(s.lastSuccess)>180000))){
+    return {...s,state:s.lastSuccess?'delayed':'unavailable'};
+  }
+  return s;
+}
+function status(id,s){
+  const state=s.state||'unavailable', el=$(id);
+  el.textContent=state==='current'?'Updated':state==='delayed'?'Delayed':'Unavailable';
+  el.className='source-status '+state;
+}
+function activeAlerts(){
+  return (source('alerts').data?.alerts||[]).filter(a=>isActiveAlert(a));
+}
+function timing(a){
+  return alertEnd(a)?'Until '+central(a.ends,true):'Bulletin expires '+central(a.expires,true);
+}
+function officialTime(a){
+  return '<time>'+esc(timing(a))+'</time>';
+}
+function publicAlert(a){
+  return '<article class="alert-card" style="--alert:'+alertColor(a)+'">'+
+    '<h3>'+esc(a.event)+'</h3><strong>'+esc(a.area)+'</strong>'+officialTime(a)+
+    '<p>'+esc(a.headline)+'</p><details><summary>Details and instructions</summary>'+
+    '<p>'+esc(a.description)+'</p><p>'+esc(a.instruction)+'</p></details>'+
+    '<a href="'+safeLink(a.url)+'" target="_blank" rel="noopener">Official NWS alert ↗</a></article>';
+}
+// Show complete NWS sentences only. Never cut off a negation or manufacture a storm track.
+function facts(a){
+  const text=String(a.description||'').replace(/\s+/g,' ').trim();
+  const fields=[];
+  for(const match of text.matchAll(/(?:^|\s)(HAZARD|SOURCE|IMPACT)\.{3}\s*(.+?)(?=\s+(?:[A-Z]{3,}\.{3}|\*|Locations impacted)|$)/g)){
+    if(match[2].length<142) fields.push([match[1],match[2]]);
+  }
+  if(fields.length)return fields.slice(0,2);
+  if(a.headline&&a.headline.length<=210) return [['NWS bulletin',a.headline]];
+  return [];
+}
+function alertDetail(a,position,total,focused,fresh){
+  const area=a.area||a.areaDesc||'See official bulletin';
+  const shape=studioApi.rings(a).length?(a.geometry?'NWS polygon':'County outline only'):'No mapped boundary';
+  const details=facts(a);
+  return '<article class="bulletin" style="--alert:'+alertColor(a)+'">'+
+    '<div class="bulletin-top"><span>'+esc(a.event)+'</span>'+officialTime(a)+'</div>'+
+    '<div class="bulletin-body"><span class="eyebrow">Affected area</span><strong class="locations">'+esc(area)+'</strong>'+
+    details.map(([key,value])=>'<div class="fact"><span class="eyebrow">'+esc(key)+'</span><p>'+esc(value)+'</p></div>').join('')+
+    '<div class="bulletin-foot"><span>'+esc((focused?'Focused area':position+' of '+total)+'  ·  '+shape)+'</span>'+
+    '<span>NWS issued '+central(a.sent,true)+'</span>'+
+    (fresh?'':'<b>Alert feed delayed • Check the NWS</b>')+
+    '</div></div></article>';
+}
+function alertPanel(alerts,focus,fresh){
+  const current=focus||alerts[alertIndex%alerts.length];
+  if(current)return alertDetail(current,alertIndex%alerts.length+1,alerts.length,!!focus,fresh);
+  if(!fresh)return '<div class="unknown-card"><h3>Checking NWS alerts</h3><p>Current warnings cannot be confirmed here. Follow National Weather Service and local emergency instructions.</p></div>';
+  return '<div class="clear-card"><h3>No active Mississippi alerts reported</h3><p>Keep weather alerts enabled. Conditions can change between radar scans.</p></div>'+
+    '<div class="watch-guide"><strong>Watch</strong><span>Conditions favor hazardous weather.</span><strong>Warning</strong><span>Take action and follow official instructions.</span></div>';
 }
 function forecastHtml(id,compact=false){const s=source(id),f=s.data,periods=f?.periods?.filter(p=>Date.parse(p.endTime)>Date.now())||[];
  if(!periods.length)return `<article class="forecast-city"><h3>${esc(f?.name||id[0].toUpperCase()+id.slice(1))}</h3><div class="unknown-card"><p>Forecast unavailable</p></div></article>`;
  const p=periods[0];return `<article class="forecast-city"><h3>${esc(f.name)}</h3><div class="forecast-first"><span class="temperature">${p.temperature===null?'—':esc(p.temperature)+'°'+esc(p.temperatureUnit)}</span><p>${esc(p.name)} · ${esc(p.shortForecast)}</p><p>${p.rainChance===null?'Rain chance unavailable':'Rain '+esc(p.rainChance)+'%'} · ${esc(p.windDirection)} ${esc(p.windSpeed)}</p></div>${periods.slice(1,compact?4:7).map(p=>`<div class="forecast-period"><span>${esc(p.name)}</span><strong>${p.temperature===null?'—':esc(p.temperature)+'°'+esc(p.temperatureUnit)}</strong></div>`).join('')}<p class="source-note">NWS issued ${central(f.issuedAt,true)}${s.state!=='current'?' · DELAYED':''}<br><a href="${safeLink(f.url)}" target="_blank" rel="noopener">Official forecast</a></p></article>`;
 }
 function newsPanel(){const s=source('news'),stories=s.data?.stories||[];return stories.length?stories.slice(0,broadcast?1:3).map(p=>`<article class="story-card"><small>${esc(p.source)} · ${central(p.publishedAt,true)}</small><h3><a href="${safeLink(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3><p>${esc(p.excerpt)}</p></article>`).join('')+(s.state!=='current'?'<p class="source-note">NEWS REFRESH DELAYED</p>':''):'<div class="unknown-card"><h3>News updates unavailable</h3><p>Verified publisher updates will appear here when available.</p></div>';}
-function renderComplement(){const s=source('alerts'),warnings=activeAlerts().filter(a=>a.warning&&a.mississippi);
- // Warnings retain their slot and a persistent strip while other content rotates.
- const panel=panelFor({view,index:panelIndex,cameraOverride:query.get('panel')==='cameras',hasWarnings:!!warnings.length});
- const warning=warnings[alertIndex%warnings.length];$('broadcast-warning').hidden=!broadcast||!warning||panel==='warning';$('broadcast-warning').textContent=warning?'NWS: '+warning.event+' · '+warning.area+' · Until '+central(warning.expires)+(s.state==='current'?'':' · REFRESH DELAYED'):'';
- $('updates').classList.toggle('with-warning',!$('broadcast-warning').hidden);
- $('panel-kicker').textContent=panel==='cameras'?'PUBLIC DOT CAMERAS':panel==='news'?'MISSISSIPPI NEWS GROUP':panel==='forecast'?'NATIONAL WEATHER SERVICE':panel==='track'?'NATIONAL HURRICANE CENTER':'OFFICIAL NWS ALERTS';
- $('panel-title').textContent=panel==='cameras'?'Coastal cameras':panel==='warning'?'Mississippi warning':panel==='forecast'?'Across Mississippi':panel==='news'?(mode==='storm'?'Isaias coverage':'Weather resources'):panel==='track'?(mode==='storm'?'Official storm track':'Mississippi forecast'):'Gulf Coast alerts';
- if(panel==='warning'){const count=broadcast&&!(config.sponsors||[]).some(s=>s.image)?Math.min(2,warnings.length):1;const cards=Array.from({length:count},(_,i)=>warnings[(alertIndex+i)%warnings.length]);setHtml($('complementary-panel'),cards.map(a=>alertHtml(a,true)+`<p class="source-note">NWS issued ${central(a.sent,true)}${s.state==='current'?'':' · REFRESH DELAYED'}</p>`).join(''));status('alerts-status',s);}
- else if(panel==='alerts'){setHtml($('complementary-panel'),alertPanel());status('alerts-status',s);}
- else if(panel==='cameras'){setHtml($('complementary-panel'),cameraHtml(cameraFor(panelIndex,query.get('camera')),broadcast));syncCameraPlayers();$('alerts-status').textContent='MDOT VIDEO';$('alerts-status').className='source-status';}
- else if(panel==='forecast'||panel==='track'&&mode==='regular'){const id=['biloxi','jackson','tupelo','ripley'][Math.floor(panelIndex/6)%4];setHtml($('complementary-panel'),forecastHtml(id,true));status('alerts-status',source(id));}
- else if(panel==='news'){setHtml($('complementary-panel'),mode==='storm'?newsPanel():'<div class="clear-card"><h3>Mississippi weather</h3><p>Follow NWS forecasts and active warnings for your area.</p></div><p class="source-note">Storm-only coverage has concluded. Radar and official alerts continue to update.</p>');status('alerts-status',mode==='storm'?source('news'):s);}
- else {const nhc=source('storm'),storm=nhc.data?.storm;setHtml($('complementary-panel'),storm?.trackImage?`<img class="track-image" src="${safeLink(storm.trackImage)}" alt="Official NHC forecast cone for ${esc(storm.name)}"><p class="source-note">NHC issued ${central(storm.trackIssueAt,true)}<br>Cone shows probable center track; hazards extend beyond it.</p>`:'<div class="unknown-card"><h3>Track graphic unavailable</h3><p>The verified NHC product is unavailable. Open the official advisory for the current forecast.</p></div>');status('alerts-status',nhc);}
- $('rotation-progress').hidden=view!=='rotating'||query.get('panel')==='cameras';
+
+function renderComplement(ms,focus,held){
+  const s=source('alerts'), fresh=s.state==='current';
+  const warnings=ms.filter(a=>a.warning);
+  const cameraOverride=query.get('panel')==='cameras';
+  let panel=held||focus?'alerts':panelFor({view,index:panelIndex,cameraOverride,hasWarnings:!!warnings.length});
+  if(panel==='news'&&mode==='regular')panel='alerts';
+  if(panel==='track'&&mode==='regular')panel='forecast';
+  let title,kicker,html,feed=s;
+  if(panel==='cameras'){
+    title='Coastal cameras'; kicker='Mississippi DOT';
+    html=cameraHtml(cameraFor(panelIndex,query.get('camera')),broadcast);
+  }else if(panel==='forecast'){
+    const id=cities[Math.floor(panelIndex/3)%cities.length];
+    title='Local forecast'; kicker='National Weather Service';
+    html=forecastHtml(id,true); feed=source(id);
+  }else if(panel==='news'){
+    title='Storm coverage'; kicker='Mississippi News Group'; html=newsPanel(); feed=source('news');
+  }else if(panel==='track'){
+    feed=source('storm'); const storm=feed.data?.storm;
+    title='Storm track'; kicker='National Hurricane Center';
+    html=storm?.trackImage?'<img class="track-image" src="'+safeLink(storm.trackImage)+'" alt="Official NHC forecast cone"><p class="source-note">NHC issued '+central(storm.trackIssueAt,true)+'. Hazards extend beyond the forecast cone.</p>':'<div class="unknown-card"><h3>Storm track unavailable</h3><p>Check the National Hurricane Center.</p></div>';
+  }else{
+    title=focus?(focus.warning?'Warning focus':'Alert focus'):panel==='warning'?'MS warnings':'Mississippi alerts';
+    kicker='National Weather Service';
+    html=alertPanel(panel==='warning'?warnings:ms,focus,fresh);
+  }
+  $('panel-title').textContent=title;
+  $('panel-kicker').textContent=kicker;
+  $('updates').dataset.panel=panel;
+  status('alerts-status',feed);
+  if(panel==='cameras'){
+    $('alerts-status').textContent='MDOT';
+    $('alerts-status').className='source-status';
+  }
+  const slot=$('complementary-panel');
+  if(slot.dataset.lastHtml!==html){
+    setHtml(slot,html);
+    syncCameraPlayers();
+  }
+  $('rotation-progress').hidden=!!focus||held||view!=='rotating'||cameraOverride;
 }
-function renderStats(){const s=source('storm'),storm=s.data?.storm;$('storm-stats').classList.toggle('delayed',mode==='storm'&&s.state!=='current');
- if(mode==='regular'){$('storm-stats').innerHTML=['biloxi','jackson','tupelo','ripley'].map(id=>{const f=source(id),p=f.data?.periods?.find(p=>Date.parse(p.endTime)>Date.now());return `<div class="regional-stat"><small>${esc(f.data?.name||id.toUpperCase())} FORECAST</small><strong>${p?esc(p.temperature)+'°'+esc(p.temperatureUnit):'Unavailable'}</strong><span>${p?esc(p.shortForecast):'Awaiting NWS'}${f.state==='current'?'':' · DELAYED'}</span></div>`;}).join('')+`<div class="advisory-stat"><small>MISSISSIPPI COVERAGE</small><strong>Radar & official alerts</strong><span>${expiresAt(config)?'Storm coverage ended '+central(expiresAt(config),true):'Official NWS forecasts and alerts'}</span></div>`;return;}
- if(!$('storm-wind'))$('storm-stats').innerHTML=stormStatsTemplate;
+function renderStats(){
+  const s=source('storm'),storm=s.data?.storm;
+  $('storm-stats').classList.toggle('delayed',mode==='storm'&&s.state!=='current');
+  if(mode==='regular'){
+    setHtml($('storm-stats'),cities.map(id=>{
+      const f=source(id),p=f.data?.periods?.find(p=>Date.parse(p.endTime)>Date.now());
+      const t=p?.temperature!=null?esc(p.temperature)+'°'+esc(p.temperatureUnit):'—';
+      return '<div class="regional-stat"><div><small>'+esc(citiesByName[id])+' · Forecast</small>'+
+        '<span>'+esc(p?.shortForecast||'Awaiting NWS')+'</span></div><strong>'+t+'</strong>'+
+        '<em>'+(f.state!=='current'?'Delayed':p?.rainChance!=null?'Rain '+esc(p.rainChance)+'%':esc(p?.name))+'</em></div>';
+    }).join(''));
+    $('official-advisory').hidden=true;
+    return;
+  }
+  $('storm-stats').removeAttribute('data-last-html');
+  if(!$('storm-wind'))$('storm-stats').innerHTML=stormStatsTemplate;
  $('storm-class').textContent=storm?({HU:'Hurricane',TS:'Tropical storm',TD:'Tropical depression'}[storm.classification]||storm.classification):s.data?.inactive?'Not active in feed':'Unavailable';
  $('storm-wind').textContent=storm?.windKt!=null?`${storm.windKt} kt`:'Unavailable';$('storm-pressure').textContent=storm?.pressureMb!=null?`${storm.pressureMb} mb`:'Unavailable';$('storm-movement').textContent=storm?.movementDir!=null?`${String(storm.movementDir).padStart(3,'0')}° · ${storm.movementKt??'—'} kt`:'Unavailable';$('storm-advisory').textContent=storm?storm.advisoryNumber.toUpperCase().replace(/^0+(?=\d)/,''):s.state==='current'?'No current advisory':'Unavailable';$('storm-time').textContent=storm?`Issued ${central(storm.issuedAt,true)}${s.state==='current'?'':' · DELAYED'}`:'NHC source time unavailable';
  $('official-advisory').hidden=!storm?.advisoryText;if(storm?.advisoryText){$('advisory-text').textContent=storm.advisoryText;$('advisory-link').href=storm.advisoryUrl;}
 }
-function renderTicker(){const alerts=activeAlerts(),s=source('alerts'),storm=source('storm').data?.storm,stories=source('news').data?.stories||[];let parts=alerts.slice(0,8).map(a=>`${a.event}: ${a.area}. Until ${central(a.expires,true)}.`);
- if(s.state!=='current')parts.unshift('ALERT REFRESH DELAYED — current alerts cannot be fully confirmed. Follow NWS and local officials.');
- if(mode==='storm'&&storm)parts.push(`NHC ${storm.name} advisory ${storm.advisoryNumber.toUpperCase()}. Issued ${central(storm.issuedAt,true)}. Maximum wind ${storm.windKt??'unavailable'} kt.`);
- if(mode==='storm')parts.push(...stories.slice(0,3).map(p=>p.source+': '+p.title));
- if(!parts.length)parts=['RCTV19 Mississippi Weather · Animated NOAA radar and official NWS forecasts.'];
- parts.push('Radar may not show every hazard. Follow official warnings and local emergency instructions.');const text=parts.join('     •     ');const track=$('ticker-track');if(track.dataset.text!==text){track.dataset.text=text;track.className='ticker-track';track.innerHTML=`${esc(text)}     •     ${esc(text)}     •     `;} $('ticker-label').textContent=alerts.some(a=>a.warning)?'OFFICIAL WARNING':'WEATHER UPDATE';}
-function renderPublic(){const alerts=activeAlerts(),s=source('alerts');setHtml($('alert-list'),alerts.map(a=>alertHtml(a)).join(''));$('alerts-explanation').textContent=s.state==='current'?(alerts.length?'Official alerts for Mississippi, Louisiana, Alabama and Florida. Mississippi alerts appear first.':'No active alerts reported by the NWS feed for Mississippi, Louisiana, Alabama or Florida.'): 'ALERT DATA DELAYED / UNAVAILABLE. Current alerts cannot be confirmed. Last reported alerts below remain visible only until their official expiry.';$('alerts-checked').textContent='Last checked '+central(s.lastAttempt,true);setHtml($('forecast-list'),['biloxi','jackson','tupelo','ripley'].map(id=>forecastHtml(id)).join(''));$('news-heading').textContent=mode==='storm'?'Isaias coverage':'Mississippi weather resources';$('news-list').innerHTML=mode==='storm'?newsPanel():'<p>Storm coverage has ended. <a href="https://www.weather.gov/">Follow the National Weather Service</a> for Mississippi forecasts and weather safety.</p>';
+
+function renderTicker(ms,focus){
+  const fresh=source('alerts').state==='current';
+  const rows=focus?[focus,...ms.filter(a=>a.id!==focus.id)]:ms;
+  const parts=rows.map(a=>a.event.toUpperCase()+'   '+a.area+'  ·  '+timing(a));
+  if(!fresh)parts.unshift('Alert refresh delayed. Check the National Weather Service for current warnings.');
+  if(mode==='storm'&&source('storm').data?.storm){
+    const st=source('storm').data.storm;
+    parts.push('NHC '+st.name+' advisory '+st.advisoryNumber+' issued '+central(st.issuedAt,true));
+  }
+  if(!parts.length)parts.push('No active Mississippi alerts reported by the National Weather Service.');
+  parts.push('Follow official warnings and local emergency instructions.');
+  const text=parts.join('     •     ')+'     •     ';
+  const track=$('ticker-track');
+  if(track.dataset.text!==text){
+    track.dataset.text=text;
+    track.innerHTML='<span>'+esc(text)+'</span><span aria-hidden="true">'+esc(text)+'</span>';
+    track.style.animationDuration=Math.max(20,track.scrollWidth/(broadcast?188:112))+'s';
+  }
+  const warnings=ms.filter(a=>a.warning);
+  $('ticker-label').textContent=!fresh?'Alert feed delayed':warnings.length?'NWS warnings':ms.length?'NWS alerts':'Weather update';
+  document.body.classList.toggle('has-warning',warnings.length>0);
+  document.body.classList.toggle('feed-delayed',!fresh);
+}
+function renderPublic(alerts){
+  const s=source('alerts');
+  setHtml($('alert-list'),alerts.map(publicAlert).join(''));
+  $('alerts-explanation').textContent=s.state==='current'?(alerts.length?'Mississippi alerts appear first, followed by Louisiana, Alabama and Florida.':'No active alerts reported by NWS for Mississippi, Louisiana, Alabama or Florida.'):'Alert feed delayed. Confirm current warnings with the National Weather Service.';
+  $('alerts-checked').textContent='Last checked '+central(s.lastAttempt,true);
+  setHtml($('forecast-list'),cities.map(id=>forecastHtml(id)).join(''));
+  $('news').hidden=mode!=='storm';
+  if(mode==='storm')setHtml($('news-list'),newsPanel());
 }
 function renderSponsors(){const sponsors=config.sponsors||[];const html=sponsors.filter(s=>s.image).map(s=>`<img class="sponsor-image ${s.width>s.height?'banner':'square'}" src="${esc(s.image)}" alt="${esc(s.name)}" width="${s.width}" height="${s.height}">`).join('');setHtml($('sponsor-images'),html);$('sponsors').hidden=!html;}
-function render(){const next=modeAt(config);if(next!==mode){mode=next;document.body.classList.toggle('regular',mode==='regular');if(mode==='regular'){region='mississippi';radarKey='';document.querySelectorAll('[data-region]').forEach(b=>{const selected=b.dataset.region===region;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected);});void updateRadar();}} $('page-title').textContent=mode==='storm'?'Isaias storm center':'Mississippi weather';$('coverage-tag').textContent=mode==='storm'?'GULF COAST · MISSISSIPPI':'MISSISSIPPI WEATHER';$('transition-note').textContent=config.launchAt?(mode==='storm'?`Storm coverage through ${central(expiresAt(config),true)}`:`Regular coverage since ${central(expiresAt(config),true)}`):local?'LOCAL PREVIEW · Launch time has not been set':'Launch time not configured';renderStats();renderComplement();if(!broadcast)renderPublic();renderTicker();status('radar-status',source('radar'));$('data-checked').textContent=networkFailed?'SOURCE CONNECTION DELAYED':'Sources checked '+central(data?.sources?Object.values(data.sources).map(s=>s.lastAttempt).filter(Boolean).sort().at(-1):null,true);}
-function mercator(b){return [b[0]*20037508.34/180,Math.log(Math.tan((90+b[1])*Math.PI/360))*20037508.34/Math.PI,b[2]*20037508.34/180,Math.log(Math.tan((90+b[3])*Math.PI/360))*20037508.34/Math.PI];}
-function mapParams(){const stage=document.querySelector('.map-stage'),size=stage.getBoundingClientRect(),width=1280,height=Math.round(width*size.height/size.width),ratio=width/height;let b=mercator(REGIONS[region].bbox),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,w=b[2]-b[0],h=b[3]-b[1];if(region==='coast'){cy=mercator([0,29,0,29])[1];h=w/ratio;}else{w=Math.max(w,h*ratio);h=w/ratio;}return {bbox:[cx-w/2,cy-h/2,cx+w/2,cy+h/2].join(','),width,height};}
-function baseUrl(reference=false){const {bbox,width,height}=mapParams();return 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_'+(reference?'Reference':'Base')+'/MapServer/export?'+new URLSearchParams({bbox,bboxSR:'3857',imageSR:'3857',size:width+','+height,format:'png32',transparent:'true',dpi:'144',f:'image'});}
-function radarUrl(time){const {bbox,width,height}=mapParams();return RADAR_URL+'?'+new URLSearchParams({service:'WMS',version:'1.3.0',request:'GetMap',layers:'conus_bref_qcd',styles:'radar_reflectivity',format:'image/png',transparent:'true',crs:'EPSG:3857',bbox,width,height,time});}
-function setRadarMessage(){const r=source('radar'),latest=r.data?.issuedAt,age=latest?Date.now()-Date.parse(latest):Infinity;const delayed=r.state!=='current'||age>15*60000||radarImageError||basemapError||!loop.length;status('radar-status',{state:delayed?loop.length?'delayed':'unavailable':'current'});$('radar-health').textContent=delayed?'RADAR / MAP DELAYED — showing the last available imagery. Confirm current conditions with NWS.':'';$('radar-issued').textContent=latest?'Latest NOAA frame '+central(latest,true):'Radar frame time unavailable';if(!loop.length){$('radar-unavailable').hidden=false;$('radar-unavailable').textContent=loadingRadar?'Loading timestamped NOAA radar…':'Radar unavailable. Open official NWS radar for current conditions.';}}
-async function updateRadar(){const r=source('radar'),frames=r.data?.frames||[],key=region+'|'+frames.join('|');if(!frames.length){setRadarMessage();return;}if(key===radarKey||loadingRadar){setRadarMessage();return;}
- loadingRadar=true;setRadarMessage();basemapError=false;await Promise.all([false,true].map(async reference=>{const img=new Image();img.src=baseUrl(reference);try{await img.decode();if(key.split('|')[0]===region){$(reference?'map-labels':'map-base').src=img.src;$(reference?'map-labels':'map-base').hidden=false;}}catch{basemapError=true;}}));
- const results=await Promise.all(frames.map(async time=>{const img=new Image();img.className='radar-frame';img.alt='NOAA radar '+central(time,true);img.src=radarUrl(time);try{await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Radar timeout')),18000))]);return {img,time};}catch{return null;}}));const ready=results.filter(Boolean);loadingRadar=false;
- if(key.split('|')[0]!==region){void updateRadar();return;}
- if(ready.length>=2){loop=ready;frameIndex=0;radarKey=key;radarImageError=ready.length!==frames.length;const fragment=document.createDocumentFragment();for(const f of ready)fragment.append(f.img);$('radar-frames').replaceChildren(fragment);$('radar-unavailable').hidden=true;$('radar-legend-image').src=r.data.legendUrl;$('radar-legend-image').hidden=false;renderPlaces();$('map-region').textContent=REGIONS[region].name.toUpperCase();showFrame();}
- else radarImageError=true;setRadarMessage();
+
+function paint(){
+  if(!studio||!radar)return;
+  const all=activeAlerts(), ms=all.filter(a=>a.mississippi), fresh=source('alerts').state==='current';
+  const snap=studio.state();
+  const focus=snap.alert?ms.find(a=>a.id===snap.alert.id)||null:null;
+  const held=snap.mode==='radar'||snap.mode==='warning';
+  const focused=!!focus, boxed=(focused||snap.mode==='radar')&&snap.bbox;
+  const normal=regions[focused?'mississippi':region];
+  const bbox=boxed||normal.bbox;
+  const label=boxed?(snap.label||'Selected area'):normal.name;
+  const main=focus||ms.find(a=>a.warning);
+  document.body.classList.toggle('focused',focused);
+  document.body.classList.toggle('regular',mode==='regular');
+  $('priority').hidden=!main;
+  $('priority').textContent=main?(fresh?'':'Last received · ')+main.event:'';
+  $('priority').style.setProperty('--alert',main?alertColor(main):'#73d7ff');
+  $('view-name').textContent=focused?(focus.warning?'Warning focus':'Alert focus'):held?'Radar hold':view==='fixed'?'Mississippi radar':'Mississippi';
+  $('coverage-tag').textContent='Ripley · Mississippi';
+  $('page-title').textContent=mode==='storm'?config.stormName+' coverage':'Weather Center';
+  $('region').value=region;
+  $('region').disabled=focused||!!boxed;
+  renderStats();
+  renderComplement(ms,focus,held);
+  renderTicker(ms,focus);
+  if(!broadcast)renderPublic(all);
+  $('data-checked').textContent=fresh?'Alerts checked '+central(source('alerts').lastSuccess):'Confirm alerts at weather.gov';
+  const feed=product?{
+    state:Date.now()-Date.parse(product.times.at(-1))>900000?'delayed':'current',
+    data:{frames:product.times,issuedAt:product.times.at(-1),legendUrl:product.legendUrl}
+  }:source('radar');
+  radar.update({bbox,label,alerts:ms,focus,fresh,radar:feed,product});
 }
-
-function renderPlaces(){const [west,south,east,north]=mapParams().bbox.split(',').map(Number);const places=[[region==='mississippi'?'MISSISSIPPI':'MISSISSIPPI COAST',-89.55,region==='mississippi'?32.6:30.8],['Mobile',-88.04,30.695],['New Orleans',-90.072,29.951],['Pensacola',-87.217,30.421]];$('map-places').innerHTML=places.map(([name,lon,lat])=>{const [x,y]=mercator([lon,lat,lon,lat]);const left=100*(x-west)/(east-west),top=100*(north-y)/(north-south);return left>3&&left<95&&top>5&&top<95?`<span class="place-label ${name.startsWith('MISSISSIPPI')?'coast-place':''}" style="left:${left}%;top:${top}%">${name}</span>`:'';}).join('');}
-function showFrame(){if(!loop.length)return;loop.forEach((f,i)=>f.img.classList.toggle('visible',i===frameIndex));$('frame-time').textContent=central(loop[frameIndex].time,true)+' · '+(frameIndex+1)+' / '+loop.length;}
-let busy=false;async function refresh(){if(busy)return;busy=true;try{const response=await fetch(local?'/api/weather':config.apiUrl,{cache:'no-store',signal:AbortSignal.timeout(18000)});if(!response.ok)throw Error('Weather API failed');const next=await response.json();if(!next.sources||!next.config)throw Error('Invalid weather response');data=next;config=next.config;networkFailed=false;renderSponsors();render();void updateRadar();}catch{networkFailed=true;render();setRadarMessage();}finally{busy=false;}}
-$('radar-play').addEventListener('click',()=>{playing=!playing;$('radar-play').textContent=playing?'Pause loop':'Play loop';$('radar-play').setAttribute('aria-label',playing?'Pause radar animation':'Play radar animation');});
-for(const button of document.querySelectorAll('[data-region]'))button.addEventListener('click',()=>{if(region===button.dataset.region)return;region=button.dataset.region;radarKey='';loop=[];$('radar-frames').replaceChildren();document.querySelectorAll('[data-region]').forEach(b=>{const selected=b===button;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected);});void updateRadar();});
-if(!broadcast&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;$('radar-play').textContent='Play loop';}
-setInterval(()=>{if(playing&&loop.length){frameIndex=(frameIndex+1)%loop.length;showFrame();}},700);
-setInterval(()=>{const now=new Date();$('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(now);$('clock-date').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'long',month:'short',day:'numeric'}).format(now);if(data){const next=modeAt(config);if(next!==mode)render();}setRadarMessage();},1000);
-setInterval(()=>{alertIndex++;if(view==='rotating')panelIndex++;renderComplement();renderTicker();if(!broadcast)renderPublic();},25000);
-// Expired alerts disappear promptly even between polling attempts.
-setInterval(()=>{if(data){renderComplement();renderTicker();if(!broadcast)renderPublic();}},1000);
-setInterval(()=>void refresh(),30000);renderSponsors();render();void refresh();
-
-if(!broadcast)$('public-camera-player').innerHTML=cameraHtml(cameraFor(0));initCameras();
+function sync(force=false){
+  const m=modeAt(config);
+  if(m!==mode){mode=m;region=m==='regular'?'mississippi':'coast';force=true;}
+  const fresh=source('alerts').state==='current';
+  const alerts=activeAlerts();
+  const signature=[fresh,...alerts.map(a=>a.id)].join('|');
+  if(force||signature!==lastSync){
+    lastSync=signature;
+    studio.update(alerts.filter(a=>a.mississippi),fresh);
+    paint();
+  }
+}
+async function refresh(){
+  try {
+    const response=await fetch(local?'/api/weather':config.apiUrl,{cache:'no-store',signal:AbortSignal.timeout(18000)});
+    if(!response.ok)throw Error('Weather API unavailable');
+    const next=await response.json();
+    if(!next.sources||!next.config)throw Error('Invalid weather response');
+    data=next; config=next.config; networkFailed=false;
+    renderSponsors();
+  } catch {
+    networkFailed=true;
+  } finally {
+    sync(true);
+  }
+}
+function tick(){
+  const now=new Date();
+  $('clock').textContent=clockFormat.format(now);
+  $('clock-date').textContent=dateFormat.format(now);
+  sync();
+}
+radar=makeRadar({server:RADAR_URL,central,studio:studioApi,broadcast});
+studio=studioApi.mount({
+  broadcast, name:'RCTV19', getBounds:radar.getBounds, onPlayback:radar.playback,
+  onProduct:layer=>{product=layer;paint();},
+  onChange:snap=>{
+    if(broadcast&&snap.mode==='auto')radar.playback('resume');
+    if(snap.alert?.id!==previousFocus){alertIndex=0;previousFocus=snap.alert?.id||'';}
+    paint();
+  }
+});
+$('studio-open').addEventListener('click',()=>studio.toggle());
+$('region').addEventListener('change',event=>{region=event.target.value;paint();});
+if(!broadcast)$('public-camera-player').innerHTML=cameraHtml(cameraFor(0));
+initCameras();
+tick(); renderSponsors(); void refresh();
+setInterval(tick,1000);
+setInterval(()=>{
+  alertIndex++;
+  if(view==='rotating'&&studio.state().mode==='auto'&&!studio.state().alert)panelIndex++;
+  paint();
+},25000);
+setInterval(refresh,30000);

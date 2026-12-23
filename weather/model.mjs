@@ -35,13 +35,78 @@ export function parseRadar(text,now=new Date()){
  const frames=[];for(const t of [...available].reverse())if(!frames.length||Date.parse(frames.at(-1))-Date.parse(t)>=5*60000)frames.push(t);
  return {issuedAt:available.at(-1),frames:frames.reverse().slice(-18),legendUrl:RADAR_URL+'?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=500&height=30&layer=conus_bref_qcd',sourceUrl:'https://radar.weather.gov/'};
 }
+const priorities = new Map([
+  'Tornado Warning','Flash Flood Warning','Severe Thunderstorm Warning','Extreme Wind Warning',
+  'Hurricane Warning','Storm Surge Warning','Tropical Storm Warning'
+].map((event,i)=>[event,i]));
+export function alertPriority(a) {
+  return priorities.get(a.event) ?? (/Warning$/.test(a.event) ? 7 :
+    a.event==='Tornado Watch' ? 8 : a.event==='Severe Thunderstorm Watch' ? 9 :
+    /Watch$/.test(a.event) ? 10 : 11);
+}
+// NWS CAP: expires retires a bulletin. Only ends gives the event's expected
+// end time. An update may replace the bulletin while the hazard continues.
+export function alertEnd(a) {
+  return Number.isFinite(Date.parse(a.ends)) ? a.ends : null;
+}
+export function isActiveAlert(a,now=Date.now()) {
+  return Date.parse(a.effective || a.sent)<=+now && Date.parse(a.expires)>+now &&
+    (a.ends==null || Date.parse(a.ends)>+now);
+}
+function msCounties(geocode) {
+  // Keep six-digit SAME strings, including any county subdivision prefix.
+  // A county UGC is usable as backup; forecast zone numbers are not FIPS.
+  const same=Array.isArray(geocode.SAME) ? geocode.SAME : [];
+  const codes=same.map(s=>String(s).padStart(6,'0')).filter(s=>/^\d28\d{3}$/.test(s));
+  for (const code of Array.isArray(geocode.UGC) ? geocode.UGC : []) {
+    if (/^MSC\d{3}$/.test(code) && !codes.some(s=>s.endsWith(code.slice(3)))) codes.push('028'+code.slice(3));
+  }
+  return [...new Set(codes)];
+}
+function alertGeometry(g) {
+  const polygon=rings=>Array.isArray(rings) && rings.length && rings.every(ring=>
+    Array.isArray(ring) && ring.length>=4 && ring.every(p=>Array.isArray(p) &&
+      Number.isFinite(p[0]) && Math.abs(p[0])<=180 && Number.isFinite(p[1]) && Math.abs(p[1])<=90));
+  if (g?.type==='Polygon' && polygon(g.coordinates)) return g;
+  if (g?.type==='MultiPolygon' && Array.isArray(g.coordinates) && g.coordinates.length && g.coordinates.every(polygon)) return g;
+  if (g?.type==='GeometryCollection' && Array.isArray(g.geometries) && g.geometries.length && g.geometries.every(alertGeometry)) return g;
+  return null;
+}
+function normalizeAlerts(data,now=Date.now()) {
+  if (!Array.isArray(data?.features)) throw Error('Invalid NWS alerts response');
+  const current=new Map();
+  for (const f of data.features) {
+    const p=f?.properties;
+    if (!p?.status) throw Error('Invalid NWS alert');
+    if (p.status!=='Actual' || p.messageType==='Cancel') continue;
+    const id=p.id || f.id || p['@id'];
+    if (!id || !p.event || !Number.isFinite(Date.parse(p.effective||p.sent)) ||
+        !Number.isFinite(Date.parse(p.expires)) || (p.ends!=null && !alertEnd(p))) {
+      throw Error('Invalid NWS alert metadata');
+    }
+    if (!isActiveAlert(p,now)) continue;
+    const geocode=p.geocode || {}, same=msCounties(geocode);
+    const references=Array.isArray(p.references) ? p.references : [];
+    const replaces=references.map(r=>String(r?.identifier || r?.['@id'] || '').split('/').pop()).filter(Boolean);
+    current.set(id,{
+      id,event:p.event,headline:p.headline,description:p.description,instruction:p.instruction,
+      area:p.areaDesc,areaDesc:p.areaDesc,warning:/Warning$/.test(p.event),
+      mississippi:same.length>0 || /\bMS\b/i.test(p.areaDesc) ||
+        (Array.isArray(geocode.UGC) && geocode.UGC.some(code=>/^MS[CZ]\d{3}$/.test(code))) ||
+        (Array.isArray(p.affectedZones) && p.affectedZones.some(url=>/\/MS[CZ]\d{3}$/.test(url))) ||
+        /(?:^|;\s*)Mississippi(?:;|$)/i.test(p.areaDesc),
+      severity:p.severity,sent:p.sent,effective:p.effective,
+      expires:p.expires,ends:alertEnd(p),geometry:alertGeometry(f.geometry),
+      same,geocode,affectedZones:p.affectedZones || [],replaces,url:p['@id'] || f.id
+    });
+  }
+  return [...current.values()].sort((a,b)=>Number(b.mississippi)-Number(a.mississippi) ||
+    alertPriority(a)-alertPriority(b) || Date.parse(b.sent)-Date.parse(a.sent));
+}
+
 export function parseAlerts(text,now=new Date()){
- const raw=JSON.parse(text);if(!Array.isArray(raw.features))throw Error('Invalid NWS alert feed');
- // Empty is authoritative only after a successful, structurally valid request.
- const alerts=raw.features.map(f=>({id:f.id,...f.properties})).filter(a=>a.status==='Actual'&&a.messageType!=='Cancel'&&Date.parse(a.expires)>+now&&Date.parse(a.effective||a.sent)<=+now)
- .map(a=>({id:a.id,event:a.event,headline:a.headline,area:a.areaDesc,severity:a.severity,sent:a.sent,effective:a.effective,expires:a.expires,description:a.description,instruction:a.instruction,url:typeof a['@id']==='string'?a['@id']:a.id,warning:/Warning$/.test(a.event),mississippi:/Mississippi|\bMS\b/i.test(a.areaDesc)||a.geocode?.SAME?.some(code=>code.slice(1,3)==='28')}));
- const rank=a=>/Tornado Warning|Hurricane Warning/.test(a.event)?4:/Flash Flood Warning|Storm Surge Warning/.test(a.event)?3:a.warning?2:1;
- alerts.sort((a,b)=>Number(b.mississippi)-Number(a.mississippi)||rank(b)-rank(a)||Date.parse(b.sent)-Date.parse(a.sent));
+ const raw=JSON.parse(text);
+ const alerts=normalizeAlerts(raw,now);
  return {issuedAt:validTime(raw.updated||now.toISOString(),now),alerts};
 }
 export function parseForecast(text,now=new Date()){
@@ -75,7 +140,7 @@ export async function collectWeather(source,previous,now=new Date(),request=fetc
 }
 export function assembleWeather(snapshots,now=new Date(),config=WEATHER_CONFIG){
  const sources=Object.fromEntries(SOURCES.map(s=>{const v=snapshots.find(v=>v.id===s.id);return [s.id,{...v,id:s.id,state:!v?.lastSuccess?'unavailable':v.error||+now-Date.parse(v.lastSuccess)>s.maxAge*60000?'delayed':'current',sourceUrl:s.url,intervalMinutes:s.minutes}];}));
- const a=sources.alerts;if(a.data)a.data={...a.data,alerts:a.data.alerts.filter(v=>Date.parse(v.expires)>+now&&Date.parse(v.effective||v.sent)<=+now)};
+ const a=sources.alerts;if(a.data)a.data={...a.data,alerts:a.data.alerts.filter(v=>isActiveAlert(v,now))};
  const r=sources.radar;if(r.data&&+now-Date.parse(r.data.issuedAt)>15*60000)r.state='delayed';
  const s=sources.storm;if(s.data?.storm&&+now-Date.parse(s.data.issuedAt)>6*3600000)s.state='delayed';
  return {checkedAt:now.toISOString(),mode:modeAt(config,now),launchAt:config.launchAt,expiresAt:expiresAt(config),config,sources};

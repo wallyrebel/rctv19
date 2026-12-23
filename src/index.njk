@@ -13,6 +13,7 @@ description: Local news, high school sports, obituaries and events for Ripley an
 
   <nav class="topic-chips" aria-label="Browse by topic">
     <span class="topic-chips-label">Browse by topic:</span>
+    <a href="/weather/" class="topic-tag">Weather radar &amp; warnings</a>
     {% for topic in collections.topicPages %}<a class="topic-tag" href="{{ topic.url }}">{{ topic.name }}</a>{% endfor %}
   </nav>
   <!-- Top Banner Ad -->

@@ -310,8 +310,11 @@ select:focus-visible {
   margin-top: var(--space-md);
 }
 
-/* Desktop breakpoint */
-@media (min-width: 768px) {
+/* Keep the weather link visible without crowding tablet screens. */
+@media (min-width: 1024px) and (max-width: 1250px) {
+  .nav-link, .nav-link.highlight { padding-inline: .55rem; font-size: .94rem; white-space: nowrap; }
+}
+@media (min-width: 1024px) {
   .main-nav {
     display: block;
   }

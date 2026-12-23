@@ -38,6 +38,10 @@
             "url": "/blog/"
         },
         {
+            "label": "Weather",
+            "url": "/weather/"
+        },
+        {
             "label": "Topics",
             "url": "/topics/"
         },
