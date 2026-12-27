@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">November 2026 unemployment rates</title>
+  <desc id="description">Union 2.8%, Tippah 2.9%, Alcorn 3.2%, Benton 3.4%, and Prentiss 3.4%. The statewide rate was 3.4%.</desc>
+  <rect width="1200" height="630" fill="#0d2534"/>
+  <rect width="1200" height="12" fill="#64dec6"/>
+  <g font-family="Arial, sans-serif">
+    <text x="72" y="69" fill="#83e9d5" font-size="24" font-weight="700" letter-spacing="3">NOVEMBER 2026</text>
+    <text x="70" y="140" fill="#ffffff" font-size="62" font-weight="700">Unemployment rates</text>
+    <text x="822" y="180" fill="#d1e2e9" font-size="24">Mississippi 3.4%</text>
+    <path d="M280 196V521M440 196V521M600 196V521M760 196V521M920 196V521" stroke="#385563" stroke-width="2"/>
+    <g fill="#64dec6">
+      <rect x="280" y="211" width="448" height="38" rx="4"/>
+      <rect x="280" y="275" width="464" height="38" rx="4"/>
+      <rect x="280" y="339" width="512" height="38" rx="4"/>
+      <rect x="280" y="403" width="544" height="38" rx="4"/>
+      <rect x="280" y="467" width="544" height="38" rx="4"/>
+    </g>
+    <path d="M824 191V521" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 7"/>
+    <g fill="#ffffff" font-size="30" font-weight="700">
+      <text x="72" y="240">Union</text><text x="955" y="240">2.8%</text>
+      <text x="72" y="304">Tippah</text><text x="955" y="304">2.9%</text>
+      <text x="72" y="368">Alcorn</text><text x="955" y="368">3.2%</text>
+      <text x="72" y="432">Benton</text><text x="955" y="432">3.4%</text>
+      <text x="72" y="496">Prentiss</text><text x="955" y="496">3.4%</text>
+    </g>
+    <g fill="#d1e2e9" font-size="24" text-anchor="middle">
+      <text x="280" y="550">0%</text>
+      <text x="440" y="550">1%</text>
+      <text x="600" y="550">2%</text>
+      <text x="760" y="550">3%</text>
+      <text x="920" y="550">4%</text>
+    </g>
+    <path d="M72 567H1128" stroke="#476371"/>
+    <text x="72" y="604" fill="#d1e2e9" font-size="21">RCTV 19 graphic · MDES preliminary estimates, not seasonally adjusted</text>
+  </g>
+</svg>
