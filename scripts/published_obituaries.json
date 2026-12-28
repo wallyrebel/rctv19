@@ -258,6 +258,19 @@
     "name": "Carolyn Rooker",
     "file": "src/obituaries/carolyn-rooker-bfa9e8756f.md",
     "importedAt": "2026-12-27T01:05:39.150Z",
-    "sourceTextSha256": "b9b0a7e2472cfe2abba2ff8cab2c6c87fdc51071b69326b67f1ccec677c2558a"
+    "sourceTextSha256": "a4b8327fc53dffcbd3f6047c849dcdfb57df092f4ff6a4252aacf704ef22c1e8",
+    "updatedAt": "2026-12-28T01:01:33.278Z"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/DarrellGene-Palmer": {
+    "name": "Darrell Gene Palmer",
+    "file": "src/obituaries/darrell-gene-palmer-53219d33a1.md",
+    "importedAt": "2026-12-28T01:01:33.278Z",
+    "sourceTextSha256": "37cc7e65871d2aad53feb31477d449e25597090abb06241faf443f9ec2767608"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/JerryLynn-Beaty": {
+    "name": "Jerry Lynn Beaty",
+    "file": "src/obituaries/jerry-lynn-beaty-5216a4ff7b.md",
+    "importedAt": "2026-12-28T01:01:33.278Z",
+    "sourceTextSha256": "27e8fe706617d18004616278731b2e6f86eaabd32773390b278a732430b23099"
   }
 }
