@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Corinth utility billing delay</title>
+  <desc id="desc">RCTV 19 graphic. E-billing is paused and affected customers will receive paper bills.</desc>
+  <rect width="1200" height="630" fill="#102a43"/>
+  <rect x="54" y="52" width="1092" height="526" rx="24" fill="#f5f8fb"/>
+  <rect x="98" y="101" width="73" height="7" rx="3" fill="#b66b0d"/>
+  <text x="98" y="156" fill="#254b68" font-family="Arial, sans-serif" font-size="30" font-weight="700">RCTV 19 · DEC. 29, 2026</text>
+  <text x="98" y="260" fill="#102a43" font-family="Arial, sans-serif" font-size="70" font-weight="700">Corinth utility</text>
+  <text x="98" y="339" fill="#102a43" font-family="Arial, sans-serif" font-size="70" font-weight="700">billing delay</text>
+  <text x="100" y="426" fill="#254b68" font-family="Arial, sans-serif" font-size="31">E-bills paused</text>
+  <text x="100" y="471" fill="#254b68" font-family="Arial, sans-serif" font-size="31">Paper bills for affected customers</text>
+  <rect x="809" y="159" width="249" height="351" rx="18" fill="#dbeaf2"/>
+  <path d="M872 220h94l34 34v125H872z" fill="#fff" stroke="#254b68" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M966 220v34h34m-102 30h76m-76 25h76" fill="none" stroke="#254b68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="850" y="342" width="167" height="108" rx="10" fill="#f4cf98" stroke="#254b68" stroke-width="6"/>
+  <path d="m856 349 78 59 77-59" fill="none" stroke="#254b68" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="533" fill="#486581" font-family="Arial, sans-serif" font-size="23">Source · Corinth Gas &amp; Water notice via Alcorn County News</text>
+</svg>
