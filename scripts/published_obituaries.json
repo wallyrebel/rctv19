@@ -272,5 +272,23 @@
     "file": "src/obituaries/jerry-lynn-beaty-5216a4ff7b.md",
     "importedAt": "2026-12-28T01:01:33.278Z",
     "sourceTextSha256": "27e8fe706617d18004616278731b2e6f86eaabd32773390b278a732430b23099"
+  },
+  "https://www.mcbridefuneralhome.com/obituaries/dakota-spears/": {
+    "name": "Dakota Spears",
+    "file": "src/obituaries/dakota-spears-76cddeb28f.md",
+    "importedAt": "2026-12-29T00:59:01.270Z",
+    "sourceTextSha256": "916388c36ab4a12ffe8d5cbf3a50a0426fa82e2ab64828ca8ee86827274448f3"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/DorisAnnLocke-Hodges": {
+    "name": "Doris Ann Locke Hodges",
+    "file": "src/obituaries/doris-ann-locke-hodges-7e8cf88df6.md",
+    "importedAt": "2026-12-29T00:59:01.270Z",
+    "sourceTextSha256": "8493915f6f59154de02eacd7ac8e2cffc4c04d9b15c0b082b9cdcc9230c4cd0d"
+  },
+  "https://www.ripleyfuneralhome.com/obituary/HollyAnnNunnally-KubenthiranMadugula": {
+    "name": "Holly Ann Nunnally Kubenthiran Madugula",
+    "file": "src/obituaries/holly-ann-nunnally-kubenthiran-madugula-fc8c59a80c.md",
+    "importedAt": "2026-12-29T00:59:01.270Z",
+    "sourceTextSha256": "afd4425b32f542c14c581b6804542dc798a928f207e99dbb7397fbd3b15e3832"
   }
 }
