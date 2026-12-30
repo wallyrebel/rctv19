@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Corinth expansion in Mississippi’s fiscal 2026 jobs report</title>
+  <desc id="description">Keytronic’s 376 planned jobs account for about 13 percent of 2,836 statewide job commitments. Source is the Mississippi Development Authority.</desc>
+  <rect width="1200" height="630" fill="#13283d"/>
+  <rect width="1200" height="14" fill="#eebf62"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="106" fill="#eebf62" font-size="29" font-weight="700" letter-spacing="2">CORINTH, MISSISSIPPI</text>
+    <text x="69" y="194" fill="#ffffff" font-size="68" font-weight="700">Keytronic’s planned jobs</text>
+    <text x="72" y="277" fill="#eebf62" font-size="60" font-weight="700">376</text>
+    <text x="1128" y="277" fill="#ffffff" font-size="60" font-weight="700" text-anchor="end">2,836</text>
+    <rect x="72" y="305" width="1056" height="39" rx="3" fill="#57718a"/>
+    <rect x="72" y="305" width="140" height="39" rx="3" fill="#eebf62"/>
+    <text x="72" y="398" fill="#ffffff" font-size="31">Corinth expansion</text>
+    <text x="1128" y="398" fill="#ffffff" font-size="31" text-anchor="end">Statewide job commitments</text>
+    <text x="72" y="477" fill="#eebf62" font-size="36" font-weight="700">About 13% of the statewide total</text>
+    <path d="M72 526H1128" stroke="#57718a" stroke-width="2"/>
+    <text x="72" y="577" fill="#d5e3ee" font-size="24">Source: Mississippi Development Authority, fiscal 2026 annual report</text>
+    <text x="1128" y="577" fill="#eebf62" font-size="25" font-weight="700" text-anchor="end">RCTV 19</text>
+  </g>
+</svg>
